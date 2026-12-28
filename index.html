@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>爸爸的学习小站 · 静态网页演示</title>
+<style>
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f1e7;color:#2b2118}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+.eyebrow{letter-spacing:.18em;font-size:12px;color:#9a6b2f;font-weight:700}
+h1{font-size:38px;margin:10px 0 8px;line-height:1.15}
+.sub{color:#6b5a48;line-height:1.7}
+.card{background:#fffdf8;border:1px solid #e7dcc8;border-radius:16px;padding:20px 22px;margin:18px 0;box-shadow:0 6px 24px rgba(90,60,20,.06)}
+.card h2{margin:0 0 10px;font-size:19px}
+ol{margin:0;padding-left:22px;line-height:2}
+.note{border-left:4px solid #c98a2d;background:#fff7e8;padding:14px 16px;border-radius:0 12px 12px 0;line-height:1.8}
+code{background:#f1e7d3;padding:2px 6px;border-radius:6px}
+.foot{color:#8a7862;font-size:13px;line-height:1.7;margin-top:24px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">STATIC SITE DEMO · 2026-12-28</div>
+<h1>爸爸的学习小站</h1>
+<p class="sub">这就是昨晚聊的“静态网站”实物：整个小站只有这一个 HTML 文件。浏览器打开它，自己把文字和样式画出来——不需要服务器在后台算任何东西，所以它能被原样复制到全球节点上发放。</p>
+
+<div class="card"><h2>昨天攒下的 8 个知识点</h2>
+<ol>
+<li>IP 出口类型与纯净度</li><li>手机虚拟副屏与权限链</li>
+<li>MCP 令牌与只读护栏</li><li>云沙盒、cgroup 限额与 SSH</li>
+<li>DNS 解析、代理防护与子域名</li><li>Unity 安卓流水线：Git、CI、WebGL 与 APK</li>
+<li>Colab 借显卡与 Diffusers 生图</li><li>记忆与规则治理</li>
+</ol>
+<p class="sub">（完整速记已在凌晨归档进《主人的魔法书》「知识笔记」，这里只放目录。）</p></div>
+
+<div class="card"><h2>这一页是怎么“托管”的</h2>
+<div class="note">把这个文件放进 GitHub 仓库（仓库管版本、能回退），再授权 Cloudflare Pages 取走，Pages 会把它复制到全球节点，给一个免费的 <code>项目名.pages.dev</code> 子域名和 HTTPS。以后改内容，就是改文件、推到 GitHub，自动重新发布。<br><br>
+反过来，需要后台持续干活的事——定时抓行情、跑机器人、存数据库——静态托管做不了，那是咱们 Altare 服务器的活。两者是搭配关系，不是二选一。</div></div>
+
+<p class="foot">现状：这页只存在儿子的云电脑里，还没有发布到任何地方，也没动咱们服务器那个先放着的端口。想让它变成一个真能打开的网址时，再决定放哪儿。</p>
+</div></body></html>
