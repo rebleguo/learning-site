@@ -64,13 +64,28 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .toolbar{margin:18px 0 4px;display:grid;gap:12px}
 .toolbar label{font-size:12px;letter-spacing:.28em;color:var(--ink-faint);display:block;margin-bottom:6px}
 .date-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.date-chip,.cat-chip{
+.date-picker{
+  font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:.06em;
+  padding:7px 12px;border:1px solid rgba(107,77,38,.85);border-radius:2px;
+  background:rgba(255,248,226,.55);outline:none;color-scheme:light;
+  box-shadow:inset 0 0 0 1px rgba(255,248,224,.35);
+}
+.date-picker:focus{background:rgba(255,250,232,.85);box-shadow:0 0 0 2px rgba(168,127,46,.45)}
+.date-nav{
+  font-family:var(--serif);cursor:pointer;color:var(--ink);background:rgba(255,246,218,.42);
+  border:1px solid rgba(107,77,38,.8);border-radius:2px;padding:7px 14px;font-size:14px;letter-spacing:.1em;
+  box-shadow:inset 0 0 0 1px rgba(255,248,224,.35);
+}
+.date-nav:hover:not(:disabled){background:rgba(255,240,196,.75)}
+.date-nav:disabled{opacity:.38;cursor:default}
+.date-hint{font-size:13px;letter-spacing:.08em;color:var(--ink-faint)}
+.cat-chip{
   font-family:var(--serif);cursor:pointer;color:var(--ink);background:rgba(255,246,218,.42);
   border:1px solid rgba(107,77,38,.8);border-radius:2px;padding:6px 13px;font-size:14px;letter-spacing:.06em;
   box-shadow:inset 0 0 0 1px rgba(255,248,224,.35);
 }
-.date-chip:hover,.cat-chip:hover{background:rgba(255,240,196,.75)}
-.date-chip.on,.cat-chip.on{background:#3a2413;color:#f3d98b;border-color:#3a2413}
+.cat-chip:hover{background:rgba(255,240,196,.75)}
+.cat-chip.on{background:#3a2413;color:#f3d98b;border-color:#3a2413}
 .cat-chip .n{font-size:12px;opacity:.75;margin-left:5px}
 .search-box{
   width:100%;font-family:var(--serif);font-size:15px;color:var(--ink);
@@ -126,7 +141,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .sources a{color:#6d4510;text-decoration:none;border-bottom:1px dotted #a87f2e}
 .sources a:hover{color:#3a2413;border-bottom-style:solid}
 .empty{padding:44px 10px;text-align:center;color:var(--ink-faint);font-size:15px;letter-spacing:.14em;line-height:2}
-.divider{display:block;width:min(420px,80%);margin:26px auto 0;opacity:.85;mix-blend-mode:multiply}
+.divider{display:block;width:min(460px,86%);height:auto;margin:26px auto 0}
 .colophon{
   margin-top:18px;padding-top:14px;border-top:3.5px solid var(--rule);
   text-align:center;font-size:13px;line-height:2;color:var(--ink-soft);letter-spacing:.1em;
@@ -157,8 +172,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 
     <section class="toolbar" aria-label="查阅工具">
       <div>
-        <label>按 日 期 查 阅</label>
-        <div class="date-row" id="date-row"></div>
+        <label for="date-picker">按 日 期 查 阅</label>
+        <div class="date-row">
+          <button type="button" class="date-nav" id="date-prev">← 上一期</button>
+          <input type="date" class="date-picker" id="date-picker" aria-label="选择简报日期">
+          <button type="button" class="date-nav" id="date-next">下一期 →</button>
+          <span class="date-hint" id="date-hint" role="status"></span>
+        </div>
       </div>
       <div>
         <label>按 分 类 筛 选</label>
@@ -183,7 +203,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     <section class="entries" id="entries"></section>
     <div class="empty" id="empty" hidden>本期报纸上没有找到符合的条目。<br>换个关键词，或回到全部期次再翻翻。</div>
 
-    <img class="divider" src="assets/divider.webp" alt="" aria-hidden="true">
+    <img class="divider" src="assets/divider-alpha.webp" alt="" aria-hidden="true">
     <footer class="colophon">
       简报来源：《AI 简报归档》每日简报，经改编后刊载 · 由 Muse 持续更新<br>
       <span class="latin">THE DAILY PROPHET · ROOM OF REQUIREMENT</span>
@@ -230,20 +250,52 @@ function matches(item) {
   var hay = (e.title + "\n" + e.body + "\n" + (e.tags || []).join(" ")).toLowerCase();
   return hay.indexOf(state.query.toLowerCase()) !== -1;
 }
-function renderDates() {
-  $("date-row").innerHTML = state.data.issues.map(function (issue) {
-    var on = issue.date === state.date && !state.query ? " on" : "";
-    return '<button type="button" class="date-chip' + on + '" data-date="' + esc(issue.date) + '">' +
-      esc(fmtDate(issue.date)) + "</button>";
-  }).join("");
-  Array.prototype.forEach.call($("date-row").children, function (btn) {
-    btn.addEventListener("click", function () {
-      state.date = btn.getAttribute("data-date");
-      state.query = ""; $("search").value = "";
-      render();
-    });
-  });
+function issueIndex() {
+  var issues = state.data.issues;
+  for (var i = 0; i < issues.length; i++) if (issues[i].date === state.date) return i;
+  return 0;
 }
+function syncDatePicker() {
+  var picker = $("date-picker");
+  var dates = state.data.issues.map(function (i) { return i.date; });
+  picker.min = dates[dates.length - 1];
+  picker.max = dates[0];
+  if (picker.value !== state.date) picker.value = state.date;
+  var idx = issueIndex();
+  $("date-prev").disabled = idx >= state.data.issues.length - 1;
+  $("date-next").disabled = idx <= 0;
+}
+function gotoIssue(date, hint) {
+  state.date = date;
+  state.query = ""; $("search").value = "";
+  $("date-hint").textContent = hint || "";
+  render();
+}
+function pickDate(value) {
+  if (!value) { syncDatePicker(); return; }
+  var issues = state.data.issues; // 最新在前
+  for (var i = 0; i < issues.length; i++) {
+    if (issues[i].date === value) { gotoIssue(value); return; }
+  }
+  // 无该日简报：跳到不晚于该日期的最近一期；早于最早一期则取最早一期
+  for (var j = 0; j < issues.length; j++) {
+    if (issues[j].date < value) {
+      gotoIssue(issues[j].date, "该日无简报，已显示最近一期（" + fmtDate(issues[j].date) + "）");
+      return;
+    }
+  }
+  var oldest = issues[issues.length - 1];
+  gotoIssue(oldest.date, "该日无简报，已显示最近一期（" + fmtDate(oldest.date) + "）");
+}
+$("date-picker").addEventListener("change", function (ev) { pickDate(ev.target.value); });
+$("date-prev").addEventListener("click", function () {
+  var idx = issueIndex();
+  if (idx < state.data.issues.length - 1) gotoIssue(state.data.issues[idx + 1].date);
+});
+$("date-next").addEventListener("click", function () {
+  var idx = issueIndex();
+  if (idx > 0) gotoIssue(state.data.issues[idx - 1].date);
+});
 function renderCats() {
   var scope = scopeEntries();
   var counts = {};
@@ -305,11 +357,12 @@ function render() {
   $("result-note").textContent = state.query
     ? "在全部 " + state.data.issues.length + " 期中搜到 " + items.length + " 条"
     : "本期共 " + items.length + " 条";
-  renderDates();
+  syncDatePicker();
   renderCats();
 }
 $("search").addEventListener("input", function (ev) {
   state.query = ev.target.value.trim();
+  if (state.query) $("date-hint").textContent = "";
   render();
 });
 fetch("data/briefings.json")
