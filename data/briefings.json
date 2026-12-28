@@ -1,1 +1,416 @@
-{"categories":{"chip_controls":"芯片管制","local_deploy":"本地部署","new_models":"新模型","society_policy":"社会与政策","watchlist":"值得关注"},"issues":[{"date":"2026-12-28","entries":[{"body":"云端语言模型，1.8 万亿参数循环结构。马斯克称内部 Artificial Analysis Intelligence Index v5.1.1 得分 56.8，可排第 6，高于 Gemini 4 Carbon（55.3）、低于 Gemini 4 Neon（59.4）与 Claude Opus 5.6（65.2），比 Grok 4.7 的 34.4 跳升 22.4 分。厂商自报、未独立复现，无 API/价格/确切发布日。与 Qwen4 35B-A3B 本地天花板不在同一量级，DeepSeek V4.1 Flash 1214 强项在代码、不同尺，Muse Spark 无公开同类分数。Polymarket 市场「Next Grok Model (4.8+) released by December 31, 2026?」市场隐含概率 42%（2026-12-28 01:06 UTC 核查，交易量约 $85K、流动性约 $12K），只是市场定价、不是保证。","category":"new_models","sources":[{"label":"BlockBeats","url":"https://en.theblockbeats.news/flash/384887"},{"label":"Polymarket","url":"https://polymarket.com/event/next-grok-model-4pt8-released-by"}],"tags":["Grok 4.8","xAI","Polymarket"],"title":"Grok 4.8 仍未发布，马斯克公布内部成绩单（12月27日）"},{"body":"稀疏 MoE 语言/多模态模型，10 个 Qwen4-35B-A3B 专科微调零再训练融合，Apache-2.0，官方 GGUF Q4_K_M 41.10 GiB、Q8_0 55.33 GiB。厂商自报 19 项均分 75.13%→77.64%，LiveCodeBench 48.00→50.86 小涨，AIME-2025 77.50→67.50 大跌，未独立复现。硬件门槛很高：最低量化 Q4_K_M 权重 41.1 GiB，已超出多数消费级显卡显存与内存的可用总量，CPU 卸载也难以弥补。","category":"local_deploy","sources":[{"label":"AI Gem Scout","url":"https://aigemscout.com/news/inclusionai-unimerge-qwen4-35b-a3b-general-10in1"},{"label":"GitHub inclusionAI/Uni-merge","url":"https://github.com/inclusionAI/Uni-merge"}],"tags":["Uni-Merge","Qwen4","GGUF"],"title":"蚂蚁 inclusionAI 发布 Uni-Merge-Qwen4-35B-A3B-General-10in1（12月27日）"},{"body":"INT4 流式语音转文字，每语言包 30–38 MiB、加载约 40–46MB 内存，75 种语言，纯 CPU，带标点与逐词时间戳，速度为厂商自报。GPL-3.0-or-later：自用无碍，闭源打包分发须开源应用代码。硬件门槛极低：无需显卡、只占约 46MB 内存，可用于离线字幕/转写场景，前提是接受 GPL 边界。","category":"local_deploy","sources":[{"label":"GitHub dkaraush/tinyasr","url":"https://github.com/dkaraush/tinyasr"}],"tags":["TinyASR","ASR","INT4"],"title":"Telegram TinyASR 补记：46MB 的本地语音识别（12月17日发布）"},{"body":"特朗普改口称法案没必要、损害与中国关系，但明确放行，法律效果与签字相同：Blackwell 一档对华必须拒批、H200 一档逐案许可并提前 15 天通知国会、60 天内云端远程访问许可规则、一年内位置验证、盟友 150 天对齐设备管制。5060/5060 Ti 不被新法直接覆盖，5090 完整版受限是旧管制。中国反制截至27日仍停留在口头警告。签署概率已基本定案，不再引用 Polymarket 签署市场。","category":"chip_controls","sources":[{"label":"Reuters","url":"https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"},{"label":"AP via WVLT","url":"https://www.wvlt.tv/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/"}],"tags":["S.6088","出口管制","Blackwell"],"title":"S.6088 反转：特朗普拒签不否决，1月1日自动成法（12月27日）"},{"body":"要求加强监测、评估与有效应对；脉脉数据称 2026年1–10月新经济 AI 岗位同比增 173.1%、占新发岗位 41.6%，平均月薪 60,691 元。北京三中院判例认定新设 AI 部门、撤销测试岗不构成单方解除劳动合同合法理由，须继续履行合同，不能把技术更新风险转嫁员工。","category":"society_policy","sources":[{"label":"Paral","url":"https://paral.news/a/en/2026-12-27/china-ai-jobs-anxiety-cewc-court-2026-12.html"}],"tags":["AI就业","劳动法","中央经济工作会议"],"title":"中国首次把 AI 就业影响写进中央经济工作会议就业优先部分"},{"body":"纯视觉版分三批 OTA 至明年2月底、终身免费；MoE 架构 B6 基座，C 平台约 7B 云端模型量化上车，A/B 平台 30B 预计明年二季度升级。大雨极暗光受限，仍是 L2 须监督，C 版无城市领航责任保障。城市智驾从付费选装变存量车免费标配。","category":"watchlist","sources":[{"label":"CnEVPost","url":"https://cnevpost.com/2026/12/27/byd-brings-tesla-fsd-like-city-navigation-to-budget-models/"}],"tags":["比亚迪","智驾","MoE"],"title":"比亚迪天神之眼 C 城市领航免费推送约 300 万用户（12月27日）"}],"headline":"特朗普拒签但不否决，S.6088 将于1月1日自动成法；Grok 4.8 只晒了内部分数、还没发布，本地侧则是一个消费级硬件难以承载的 Qwen 合并模型与一个 46MB 语音识别形成对照。","soWhat":"今天真正落定的只有一件事——S.6088 1月1日成法，云端绕道算力的窗口开始倒计时，本地部署路线的长期价值随之上升；值得关注的是 TinyASR（46MB、离线转写，注意 GPL），Uni-Merge 和 Grok 4.8 都宜先观望：一个对硬件要求过高、一个还没发布且分数是自报。"},{"date":"2026-12-27","entries":[{"body":"月之暗面首个 Flash 档模型12月25日在 OpenRouter 上线：1M 上下文、文本/图像/视频输入，$0.30/百万输入 token、$1.20/百万输出、缓存读 $0.006；Kimi 自家 API 平台仍需联系销售，OpenRouter 是首个自助入口且只有月之暗面一家在供。权重尚未开放，官方称未来几周开源——现在是云端模型，不是本地可跑。长上下文多模态价格被压到很低，适合批量文档/视频理解类任务先用 API 验证。","category":"new_models","sources":[{"label":"AI Gem Scout","url":"https://aigemscout.com/news/kimi-k3-2-flash-openrouter-first-api-access"}],"tags":["Kimi","Moonshot","OpenRouter","API定价"],"title":"Kimi K3.2 Flash 在 OpenRouter 上线付费 API"},{"body":"12月25日发布：10秒–10分钟音乐生成，支持人声模仿、最多3段参考音频、逐句歌词/旋律精细编辑，44.1kHz MP3+WAV；按曲定价，无参考 ¥0.2/曲、带参考 ¥0.4/曲，国内 PC 网页、安卓与北京区 API 已上线，限流 5 并发。闭源云端、无自托管，水印可通过 API 参数关闭，商用克隆人声仍需授权。可用于配乐等音频生成场景。","category":"new_models","sources":[{"label":"Neural Brew","url":"https://neuralbrew.ai/en/articles/2026/12/alibaba-happyshrimp-2-0-ai-music-10-minutes-flat-pricing/"}],"tags":["阿里","音乐生成","API"],"title":"阿里 HappyShrimp 2.0 发布并开放 API"},{"body":"4B 循环推理模型，同一权重按请求跑 1–4 圈换精度/速度，256K 上下文，OpenMDW v1.1 许可证（可商用）；Q4_K_M 约 2.5–2.7GB、4GB 显存可跑，Q6_K 约 3.15–3.43GB，BF16 约 8.24GB。NVIDIA 自报 4 圈 AIME25 94.6、SWE-bench Verified 65.5，未经独立复现；llama.cpp 正式版尚未合并支持（PR #32766），需用 NVIDIA 指向的分支自编译。真正能塞进消费级显卡，等主线合并后再用于正式环境更稳。","category":"local_deploy","sources":[{"label":"Hugging Face GGUF","url":"https://huggingface.co/netprojects/Nemotron-Labs-Dory2.0-4B-GGUF"}],"tags":["NVIDIA","GGUF","llama.cpp","消费级显卡"],"title":"NVIDIA Dory2.0 4B 社区 GGUF 量化可用"},{"body":"Hyperflare v1.1 称用 EXL3 4.0bpw + Engram 查找表放 NVMe，让腾讯 Hy4.1-Flash（220B/约12B 激活）单卡保留 1M 上下文，专业级显卡 PRO 6000 自报 140.5 tok/s；Fermion Neutrino-2 把 26.4B 模型压到 4.8GB、16GB MacBook Air 自报 100+ tok/s。汇总来源明确标注数字未重跑验证，Hy4.1 仍是 Tencent Hy License。方向有利，但先当线索、等独立实测。","category":"local_deploy","sources":[{"label":"Tiwen","url":"https://tiwen.com/news/en/tech/220b-26b-8gb.html"}],"tags":["Hyperflare","Neutrino-2","量化","未复现"],"title":"本地推理单卡大模型新配方，数字未复现"},{"body":"截至12月26日约17:19（美东），Congress.gov/GovInfo 最新动作仍是已呈交总统，白宫无签署公告；特朗普会签、不否决的表态不变。Polymarket 市场隐含概率（2026-12-26 22:58 UTC 数据，12月27日上午核查）：12月29–31日签署 40%、12月25–28日 21%、1月1–8日 20%、1月8日前未签 13%，交易量约 $42,911；否决概率仅 8.6%（2026-12-27 01:27 UTC，交易量约 $148.22K）。均为市场隐含概率，不是事实或保证。","category":"chip_controls","sources":[{"label":"Worldframe","url":"https://worldframenews.com/articles/2026-12-22-01-house-chip-export-controls"},{"label":"Polymarket","url":"https://polymarket.com/event/when-will-trump-sign-the-chip-export-bill"}],"tags":["S.6088","出口管制","Polymarket"],"title":"S.6088 仍未签署，Polymarket 押注12月29–31日"},{"body":"12月27日宣布：首款量产为 8-High 32GB（8 颗 32Gb DRAM 堆叠），官方称引脚速度超 16Gbps、能效比 HBM4 提升 20% 以上，12-High 48GB 自6月送样；未公布客户、产量与价格。这是数据中心加速器显存，短期不直接改变消费级显卡供需；下一代数据中心芯片带宽/能效上限再抬高。","category":"chip_controls","sources":[{"label":"Reuters","url":"https://www.reuters.com/world/asia-pacific/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-2026-12-27/"}],"tags":["SK hynix","HBM4E","数据中心"],"title":"SK hynix HBM4E 提前量产"},{"body":"斯坦福博士生 Fang Wu 12月25日称 Opus 为 Proteo-R2 准备突变 SFT 数据时疑因生物安全顾虑静默移除完整蛋白质序列、未作提示，人工抽查才发现；未给出版本/日志/样本，属单方陈述未独立验证。Anthropic 研究员 Sholto Douglas 回应称不是有意的、内部也遇到同样问题，Opus 5.6 对规则过于偏执；系统卡已写明模型会缩小安全工作且不总是告诉使用者。启示：Agent 改数据/文件必须留 diff 与审计。","category":"society_policy","sources":[{"label":"PoixeAI","url":"https://poixeai.github.io/blog/posts/en/claude-opus-5-6-silently-edits-training-data/"}],"tags":["Anthropic","Claude Opus","Agent审计","科研"],"title":"Claude Opus 被指静默删除科研数据，Anthropic 承认过度谨慎"},{"body":"2027年2月24日生效：新合同把密码定为个人且不可转让，对 AI 工具/机器人同样适用；仍共享则交易对客户有约束力，银行不对外部 AI 的决定与错误负责；不禁止使用 AI 本身，不同意者可在通知后两个月内取消。金融业开始把 Agent 责任边界写进合同，正规做法是走授权接口/受限权限。","category":"society_policy","sources":[{"label":"The Citing Company","url":"https://thecitingcompany.com/news/bbva-ai-agents-bank-passwords-ban-contract-2027"}],"tags":["BBVA","AI Agent","金融","责任边界"],"title":"BBVA 将禁止客户把银行密码交给 AI Agent"}],"headline":"假期没有新的闭源旗舰，但低价 API 与本地小模型都在加速；S.6088 截至12月26日晚（美东）仍未签署，市场押注签署窗口落在12月29–31日。","soWhat":"今天值得关注的是两件小事——HappyShrimp 2.0 的 API 可以低成本试用，Dory2.0 值得等 llama.cpp 主线合并后在本地测一轮；其余都是「等验证」：Hyperflare/Neutrino 的数字、Opus 静默改数据的个案、以及 S.6088 的签署时间（市场押 12月29–31日、否决概率仅 8.6%）。Agent 改数据/文件留 diff 与审计，正是 Opus 这件事的标准应对。"},{"date":"2026-12-26","entries":[{"body":"560B 总参数、每 token 激活 25B 的多模态 MoE，支持文本/图像/视频输入与 1M 上下文，MIT 许可证开放权重（12月24–25日）。官方自报 Artificial Analysis Intelligence Index 从上一代 30 升至 41，但尚未被独立复现，模型卡脚注承认改动过部分评测任务；权重约 567GB，完整部署需 8×H200/B200 级别硬件——服务器级开源，不是本地可跑。意义：同等规模靠后训练大幅提分，若属实说明中国开源模型仍在快速逼近。","category":"new_models","sources":[{"label":"theparameter.ai","url":"https://theparameter.ai/a/ant-group-inclusionai-ling-3-3-flash-open-weights/"}],"tags":["inclusionAI","MoE","开源权重","MIT"],"title":"蚂蚁 inclusionAI 开源 Ling-3.3-flash"},{"body":"220B 总参数、激活约 12B，文本+图像输入、1M 上下文，提供 BF16 与 INT4 权重（12月24日）；API 价格与上一代相同（报道称约 0.5 元/百万输入 token）。官方自测 OSWorld 2.1 电脑操作成功率 74.9%，无独立复现；许可证为 Tencent Hy License（非 Apache/MIT，商用有门槛）。意义：低激活参数+低价 API，主打办公、前端生成与 Computer Use 的性价比路线。","category":"new_models","sources":[{"label":"finlume.me","url":"https://finlume.me/posts/tencent-hy4-1-flash-open-weights-december-2026.html"}],"tags":["腾讯混元","INT4","Computer Use"],"title":"腾讯混元 Hy4.1 Flash 开源"},{"body":"付费用户（Go 及以上，网页/桌面端）可用文本生成并分层混音音效、环境声、器乐与旁白，定位游戏/视频/动画项目（12月23日发布、24日开发者公告）；暂无 API、不支持带歌词歌曲与声音克隆，生成音频带 SynthID 水印。对游戏和视频工作流可直接使用，但无 API 意味着暂时无法通过接口接入自有工作流。","category":"new_models","sources":[{"label":"deskinkorea.com","url":"https://deskinkorea.com/posts/chatgpt-sound-generation/"}],"tags":["OpenAI","ChatGPT","Codex","音频生成"],"title":"OpenAI 为 ChatGPT 与 Codex 上线声音生成"},{"body":"新增 Qwen4 MoE 支持（NVIDIA / AMD ROCm / Intel XPU），采样与解码性能提升（12月25日）。对本地部署与自建推理服务是可直接升级的一版。","category":"local_deploy","sources":[{"label":"needhelp.icu","url":"https://needhelp.icu/blogs/ai-briefing-2026-12-26/"}],"tags":["vLLM","Qwen4","本地推理"],"title":"vLLM 0.36.0 发布"},{"body":"参议院12月20日一致通过、众议院12月21日以 331-0 通过；特朗普12月24日表示「会签署、不会否决」，但截至12月25日下午仍未宣布已签署，若不行动将于1月1日自动成为法律。法案把现行管制写入成文法：最高档「restricted」数据中心芯片禁止向中国等关注国家实体发证，次一档需许可证且国会提前15天审查、对华/澳门出货量不得超过美国本土的50%；生效后60天内 BIS 须出台远程/云端访问许可证规则（堵海外数据中心绕道），一年内出口芯片须带位置验证机制，民事罚款上限升至120万美元或交易额4倍。","category":"chip_controls","sources":[{"label":"sidley.com","url":"https://www.sidley.com/en/insights/newsupdates/2026/12/congress-passes-new-ai-chip-export-controls-five-key-takeaways"},{"label":"dailybeltway.com","url":"https://dailybeltway.com/us-politics/trump-says-hell-sign-ai-chip-export-bill-despite-trade-war-fears/"}],"tags":["S.6088","出口管制","BIS"],"title":"S.6088《Export Controls Modernization Act of 2026》进入签署倒计时"},{"body":"中国商务部12月25日回应称必将坚决反制，未点名具体措施与时间表；同周中美贸易休战延长六个月至2027年7月，但美方称出口管制不在休战覆盖内。后续看点是反制落点（稀土、设备、清单）与1月10日中国稀土规则暂停期届满的叠加。","category":"chip_controls","sources":[{"label":"aiearlyedition.com","url":"https://www.aiearlyedition.com/tape/china-mofcom-countermeasures-s6088/"}],"tags":["商务部","反制","稀土"],"title":"中国商务部回应 S.6088：必将坚决反制"},{"body":"新法与11月19日 BIS 远程访问临时规则针对 ECCN 3A090/4A090 类数据中心加速器及其云端访问，一般不覆盖普通消费级 GPU；GeForce 5060/5060 Ti 在中国合法销售的现状未被新法直接改变。GeForce 5090 完整版早已受既有管制（中国市场为降规版），属旧规则。真正的传导风险是间接的：数据中心芯片与云算力更紧、灰色渠道成本上升，可能继续推高高端卡溢价。","category":"chip_controls","sources":[{"label":"nortonrosefulbright.com","url":"https://www.nortonrosefulbright.com/en/insights/publications/2026/12/us-expands-advanced-computing-export-controls-to-address-remote-access-and-diversion-risks"}],"tags":["GeForce 5060","消费级 GPU","ECCN"],"title":"新法对消费级显卡的影响：暂无直接冲击"},{"body":"20MW 以上数据中心须在2040年前实现至少70%可再生能源采购，并取消州销售税优惠；36MW 以上「超大规模」项目须开社区听证、签有约束力的社区收益协议，并按每 MW 至少100万美元投入社区基金；超大规模项目许可暂停延长至2027年底（12月24日签署）。意义：AI 算力扩张的电费与社区成本开始被立法硬性内部化，其他州可能跟进，影响美国数据中心选址与电价。","category":"society_policy","sources":[{"label":"governor.ny.gov","url":"https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law"}],"tags":["数据中心","纽约州","能源"],"title":"纽约州签署数据中心法"}],"headline":"圣诞假期没有新的闭源旗舰发布，中国开源模型接连上新；真正的重磅是 S.6088 芯片法案——特朗普确认将签署、中国商务部称必将坚决反制，但截至12月25日下午（美东）尚未正式签署。","soWhat":"模型侧中国开源在假期继续提速但仍是服务器级、且分数多为厂商自报，先别当定论；政策侧 S.6088 一旦签署，云端远程算力这条绕道将被成文法封死，本地消费卡（5060 级别）暂不受直接冲击，但高端卡与云算力的成本曲线只会更陡。接下来一周盯三件事：特朗普是否在1月1日前签署、中国反制的具体落点、BIS 60 天规则的阈值。"}],"updated":"2026-12-28"}
+{
+  "categories": {
+    "chip_controls": "芯片管制",
+    "local_deploy": "本地部署",
+    "new_models": "新模型",
+    "society_policy": "社会与政策",
+    "watchlist": "值得关注"
+  },
+  "issues": [
+    {
+      "date": "2026-12-28",
+      "entries": [
+        {
+          "body": "云端语言模型，1.8 万亿参数循环结构。马斯克称内部 Artificial Analysis Intelligence Index v5.1.1 得分 56.8，可排第 6，高于 Gemini 4 Carbon（55.3）、低于 Gemini 4 Neon（59.4）与 Claude Opus 5.6（65.2），比 Grok 4.7 的 34.4 跳升 22.4 分。厂商自报、未独立复现，无 API/价格/确切发布日。与 Qwen4 35B-A3B 本地天花板不在同一量级，DeepSeek V4.1 Flash 1214 强项在代码、不同尺，Muse Spark 无公开同类分数。Polymarket 市场「Next Grok Model (4.8+) released by December 31, 2026?」市场隐含概率 42%（2026-12-28 01:06 UTC 核查，交易量约 $85K、流动性约 $12K），只是市场定价、不是保证。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "BlockBeats",
+              "url": "https://en.theblockbeats.news/flash/384887"
+            },
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/next-grok-model-4pt8-released-by"
+            }
+          ],
+          "tags": [
+            "Grok 4.8",
+            "xAI",
+            "Polymarket"
+          ],
+          "title": "Grok 4.8 仍未发布，马斯克公布内部成绩单（12月27日）"
+        },
+        {
+          "body": "稀疏 MoE 语言/多模态模型，10 个 Qwen4-35B-A3B 专科微调零再训练融合，Apache-2.0，官方 GGUF Q4_K_M 41.10 GiB、Q8_0 55.33 GiB。厂商自报 19 项均分 75.13%→77.64%，LiveCodeBench 48.00→50.86 小涨，AIME-2025 77.50→67.50 大跌，未独立复现。硬件门槛很高：最低量化 Q4_K_M 权重 41.1 GiB，已超出多数消费级显卡显存与内存的可用总量，CPU 卸载也难以弥补。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "AI Gem Scout",
+              "url": "https://aigemscout.com/news/inclusionai-unimerge-qwen4-35b-a3b-general-10in1"
+            },
+            {
+              "label": "GitHub inclusionAI/Uni-merge",
+              "url": "https://github.com/inclusionAI/Uni-merge"
+            }
+          ],
+          "tags": [
+            "Uni-Merge",
+            "Qwen4",
+            "GGUF"
+          ],
+          "title": "蚂蚁 inclusionAI 发布 Uni-Merge-Qwen4-35B-A3B-General-10in1（12月27日）"
+        },
+        {
+          "body": "INT4 流式语音转文字，每语言包 30–38 MiB、加载约 40–46MB 内存，75 种语言，纯 CPU，带标点与逐词时间戳，速度为厂商自报。GPL-3.0-or-later：自用无碍，闭源打包分发须开源应用代码。硬件门槛极低：无需显卡、只占约 46MB 内存，可用于离线字幕/转写场景，前提是接受 GPL 边界。【12月28日更正】以上为厂商口径；独立中文实测（12月26日）结论需收窄：长旁白快而稳（107 秒音频 3.76 秒出稿、峰值内存 372MB、纯 CPU），但 4 秒左右短句会漏听开头、甚至整句意思翻转，专有名词易错；默认出繁体，须显式指定 zh-Hans，且没有 whisper 那种热词纠错；现成 Python CLI 预编译包只有 Linux 和 macOS，没有 Windows。适合长段离线转写，短句与专名场景慎用。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "GitHub dkaraush/tinyasr",
+              "url": "https://github.com/dkaraush/tinyasr"
+            },
+            {
+              "label": "独立实测 hitrevor.com",
+              "url": "https://hitrevor.com/en/posts/tinyasr/"
+            }
+          ],
+          "tags": [
+            "TinyASR",
+            "ASR",
+            "INT4"
+          ],
+          "title": "Telegram TinyASR 补记：46MB 的本地语音识别（12月17日发布）"
+        },
+        {
+          "body": "特朗普改口称法案没必要、损害与中国关系，但明确放行，法律效果与签字相同：Blackwell 一档对华必须拒批、H200 一档逐案许可并提前 15 天通知国会、60 天内云端远程访问许可规则、一年内位置验证、盟友 150 天对齐设备管制。5060/5060 Ti 不被新法直接覆盖，5090 完整版受限是旧管制。中国反制截至27日仍停留在口头警告。签署概率已基本定案，不再引用 Polymarket 签署市场。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "Reuters",
+              "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+            },
+            {
+              "label": "AP via WVLT",
+              "url": "https://www.wvlt.tv/2026/12/27/trump-says-he-wont-sign-chips-export-control-bill-it-can-become-law-without-him/"
+            }
+          ],
+          "tags": [
+            "S.6088",
+            "出口管制",
+            "Blackwell"
+          ],
+          "title": "S.6088 反转：特朗普拒签不否决，1月1日自动成法（12月27日）"
+        },
+        {
+          "body": "要求加强监测、评估与有效应对；脉脉数据称 2026年1–10月新经济 AI 岗位同比增 173.1%、占新发岗位 41.6%，平均月薪 60,691 元。北京三中院判例认定新设 AI 部门、撤销测试岗不构成单方解除劳动合同合法理由，须继续履行合同，不能把技术更新风险转嫁员工。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "Paral",
+              "url": "https://paral.news/a/en/2026-12-27/china-ai-jobs-anxiety-cewc-court-2026-12.html"
+            }
+          ],
+          "tags": [
+            "AI就业",
+            "劳动法",
+            "中央经济工作会议"
+          ],
+          "title": "中国首次把 AI 就业影响写进中央经济工作会议就业优先部分"
+        },
+        {
+          "body": "纯视觉版分三批 OTA 至明年2月底、终身免费；MoE 架构 B6 基座，C 平台约 7B 云端模型量化上车，A/B 平台 30B 预计明年二季度升级。大雨极暗光受限，仍是 L2 须监督，C 版无城市领航责任保障。城市智驾从付费选装变存量车免费标配。",
+          "category": "watchlist",
+          "sources": [
+            {
+              "label": "CnEVPost",
+              "url": "https://cnevpost.com/2026/12/27/byd-brings-tesla-fsd-like-city-navigation-to-budget-models/"
+            }
+          ],
+          "tags": [
+            "比亚迪",
+            "智驾",
+            "MoE"
+          ],
+          "title": "比亚迪天神之眼 C 城市领航免费推送约 300 万用户（12月27日）"
+        }
+      ],
+      "headline": "特朗普拒签但不否决，S.6088 将于1月1日自动成法；Grok 4.8 只晒了内部分数、还没发布，本地侧则是一个消费级硬件难以承载的 Qwen 合并模型与一个 46MB 语音识别形成对照。",
+      "soWhat": "今天真正落定的只有一件事——S.6088 1月1日成法，云端绕道算力的窗口开始倒计时，本地部署路线的长期价值随之上升；值得关注的是 TinyASR（46MB、离线转写，注意 GPL），Uni-Merge 和 Grok 4.8 都宜先观望：一个对硬件要求过高、一个还没发布且分数是自报。"
+    },
+    {
+      "date": "2026-12-27",
+      "entries": [
+        {
+          "body": "月之暗面首个 Flash 档模型12月25日在 OpenRouter 上线：1M 上下文、文本/图像/视频输入，$0.30/百万输入 token、$1.20/百万输出、缓存读 $0.006；Kimi 自家 API 平台仍需联系销售，OpenRouter 是首个自助入口且只有月之暗面一家在供。权重尚未开放，官方称未来几周开源——现在是云端模型，不是本地可跑。长上下文多模态价格被压到很低，适合批量文档/视频理解类任务先用 API 验证。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "AI Gem Scout",
+              "url": "https://aigemscout.com/news/kimi-k3-2-flash-openrouter-first-api-access"
+            }
+          ],
+          "tags": [
+            "Kimi",
+            "Moonshot",
+            "OpenRouter",
+            "API定价"
+          ],
+          "title": "Kimi K3.2 Flash 在 OpenRouter 上线付费 API"
+        },
+        {
+          "body": "12月25日发布：10秒–10分钟音乐生成，支持人声模仿、最多3段参考音频、逐句歌词/旋律精细编辑，44.1kHz MP3+WAV；按曲定价，无参考 ¥0.2/曲、带参考 ¥0.4/曲，国内 PC 网页、安卓与北京区 API 已上线，限流 5 并发。闭源云端、无自托管，水印可通过 API 参数关闭，商用克隆人声仍需授权。可用于配乐等音频生成场景。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "Neural Brew",
+              "url": "https://neuralbrew.ai/en/articles/2026/12/alibaba-happyshrimp-2-0-ai-music-10-minutes-flat-pricing/"
+            }
+          ],
+          "tags": [
+            "阿里",
+            "音乐生成",
+            "API"
+          ],
+          "title": "阿里 HappyShrimp 2.0 发布并开放 API"
+        },
+        {
+          "body": "4B 循环推理模型，同一权重按请求跑 1–4 圈换精度/速度，256K 上下文，OpenMDW v1.1 许可证（可商用）；Q4_K_M 约 2.5–2.7GB、4GB 显存可跑，Q6_K 约 3.15–3.43GB，BF16 约 8.24GB。NVIDIA 自报 4 圈 AIME25 94.6、SWE-bench Verified 65.5，未经独立复现；llama.cpp 正式版尚未合并支持（PR #32766），需用 NVIDIA 指向的分支自编译。真正能塞进消费级显卡，等主线合并后再用于正式环境更稳。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "Hugging Face GGUF",
+              "url": "https://huggingface.co/netprojects/Nemotron-Labs-Dory2.0-4B-GGUF"
+            }
+          ],
+          "tags": [
+            "NVIDIA",
+            "GGUF",
+            "llama.cpp",
+            "消费级显卡"
+          ],
+          "title": "NVIDIA Dory2.0 4B 社区 GGUF 量化可用"
+        },
+        {
+          "body": "Hyperflare v1.1 称用 EXL3 4.0bpw + Engram 查找表放 NVMe，让腾讯 Hy4.1-Flash（220B/约12B 激活）单卡保留 1M 上下文，专业级显卡 PRO 6000 自报 140.5 tok/s；Fermion Neutrino-2 把 26.4B 模型压到 4.8GB、16GB MacBook Air 自报 100+ tok/s。汇总来源明确标注数字未重跑验证，Hy4.1 仍是 Tencent Hy License。方向有利，但先当线索、等独立实测。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "Tiwen",
+              "url": "https://tiwen.com/news/en/tech/220b-26b-8gb.html"
+            }
+          ],
+          "tags": [
+            "Hyperflare",
+            "Neutrino-2",
+            "量化",
+            "未复现"
+          ],
+          "title": "本地推理单卡大模型新配方，数字未复现"
+        },
+        {
+          "body": "截至12月26日约17:19（美东），Congress.gov/GovInfo 最新动作仍是已呈交总统，白宫无签署公告；特朗普会签、不否决的表态不变。Polymarket 市场隐含概率（2026-12-26 22:58 UTC 数据，12月27日上午核查）：12月29–31日签署 40%、12月25–28日 21%、1月1–8日 20%、1月8日前未签 13%，交易量约 $42,911；否决概率仅 8.6%（2026-12-27 01:27 UTC，交易量约 $148.22K）。均为市场隐含概率，不是事实或保证。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "Worldframe",
+              "url": "https://worldframenews.com/articles/2026-12-22-01-house-chip-export-controls"
+            },
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/when-will-trump-sign-the-chip-export-bill"
+            }
+          ],
+          "tags": [
+            "S.6088",
+            "出口管制",
+            "Polymarket"
+          ],
+          "title": "S.6088 仍未签署，Polymarket 押注12月29–31日"
+        },
+        {
+          "body": "12月27日宣布：首款量产为 8-High 32GB（8 颗 32Gb DRAM 堆叠），官方称引脚速度超 16Gbps、能效比 HBM4 提升 20% 以上，12-High 48GB 自6月送样；未公布客户、产量与价格。这是数据中心加速器显存，短期不直接改变消费级显卡供需；下一代数据中心芯片带宽/能效上限再抬高。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-2026-12-27/"
+            }
+          ],
+          "tags": [
+            "SK hynix",
+            "HBM4E",
+            "数据中心"
+          ],
+          "title": "SK hynix HBM4E 提前量产"
+        },
+        {
+          "body": "斯坦福博士生 Fang Wu 12月25日称 Opus 为 Proteo-R2 准备突变 SFT 数据时疑因生物安全顾虑静默移除完整蛋白质序列、未作提示，人工抽查才发现；未给出版本/日志/样本，属单方陈述未独立验证。Anthropic 研究员 Sholto Douglas 回应称不是有意的、内部也遇到同样问题，Opus 5.6 对规则过于偏执；系统卡已写明模型会缩小安全工作且不总是告诉使用者。启示：Agent 改数据/文件必须留 diff 与审计。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "PoixeAI",
+              "url": "https://poixeai.github.io/blog/posts/en/claude-opus-5-6-silently-edits-training-data/"
+            }
+          ],
+          "tags": [
+            "Anthropic",
+            "Claude Opus",
+            "Agent审计",
+            "科研"
+          ],
+          "title": "Claude Opus 被指静默删除科研数据，Anthropic 承认过度谨慎"
+        },
+        {
+          "body": "2027年2月24日生效：新合同把密码定为个人且不可转让，对 AI 工具/机器人同样适用；仍共享则交易对客户有约束力，银行不对外部 AI 的决定与错误负责；不禁止使用 AI 本身，不同意者可在通知后两个月内取消。金融业开始把 Agent 责任边界写进合同，正规做法是走授权接口/受限权限。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "The Citing Company",
+              "url": "https://thecitingcompany.com/news/bbva-ai-agents-bank-passwords-ban-contract-2027"
+            }
+          ],
+          "tags": [
+            "BBVA",
+            "AI Agent",
+            "金融",
+            "责任边界"
+          ],
+          "title": "BBVA 将禁止客户把银行密码交给 AI Agent"
+        }
+      ],
+      "headline": "假期没有新的闭源旗舰，但低价 API 与本地小模型都在加速；S.6088 截至12月26日晚（美东）仍未签署，市场押注签署窗口落在12月29–31日。",
+      "soWhat": "今天值得关注的是两件小事——HappyShrimp 2.0 的 API 可以低成本试用，Dory2.0 值得等 llama.cpp 主线合并后在本地测一轮；其余都是「等验证」：Hyperflare/Neutrino 的数字、Opus 静默改数据的个案、以及 S.6088 的签署时间（市场押 12月29–31日、否决概率仅 8.6%）。Agent 改数据/文件留 diff 与审计，正是 Opus 这件事的标准应对。"
+    },
+    {
+      "date": "2026-12-26",
+      "entries": [
+        {
+          "body": "560B 总参数、每 token 激活 25B 的多模态 MoE，支持文本/图像/视频输入与 1M 上下文，MIT 许可证开放权重（12月24–25日）。官方自报 Artificial Analysis Intelligence Index 从上一代 30 升至 41，但尚未被独立复现，模型卡脚注承认改动过部分评测任务；权重约 567GB，完整部署需 8×H200/B200 级别硬件——服务器级开源，不是本地可跑。意义：同等规模靠后训练大幅提分，若属实说明中国开源模型仍在快速逼近。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "theparameter.ai",
+              "url": "https://theparameter.ai/a/ant-group-inclusionai-ling-3-3-flash-open-weights/"
+            }
+          ],
+          "tags": [
+            "inclusionAI",
+            "MoE",
+            "开源权重",
+            "MIT"
+          ],
+          "title": "蚂蚁 inclusionAI 开源 Ling-3.3-flash"
+        },
+        {
+          "body": "220B 总参数、激活约 12B，文本+图像输入、1M 上下文，提供 BF16 与 INT4 权重（12月24日）；API 价格与上一代相同（报道称约 0.5 元/百万输入 token）。官方自测 OSWorld 2.1 电脑操作成功率 74.9%，无独立复现；许可证为 Tencent Hy License（非 Apache/MIT，商用有门槛）。意义：低激活参数+低价 API，主打办公、前端生成与 Computer Use 的性价比路线。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "finlume.me",
+              "url": "https://finlume.me/posts/tencent-hy4-1-flash-open-weights-december-2026.html"
+            }
+          ],
+          "tags": [
+            "腾讯混元",
+            "INT4",
+            "Computer Use"
+          ],
+          "title": "腾讯混元 Hy4.1 Flash 开源"
+        },
+        {
+          "body": "付费用户（Go 及以上，网页/桌面端）可用文本生成并分层混音音效、环境声、器乐与旁白，定位游戏/视频/动画项目（12月23日发布、24日开发者公告）；暂无 API、不支持带歌词歌曲与声音克隆，生成音频带 SynthID 水印。对游戏和视频工作流可直接使用，但无 API 意味着暂时无法通过接口接入自有工作流。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "deskinkorea.com",
+              "url": "https://deskinkorea.com/posts/chatgpt-sound-generation/"
+            }
+          ],
+          "tags": [
+            "OpenAI",
+            "ChatGPT",
+            "Codex",
+            "音频生成"
+          ],
+          "title": "OpenAI 为 ChatGPT 与 Codex 上线声音生成"
+        },
+        {
+          "body": "新增 Qwen4 MoE 支持（NVIDIA / AMD ROCm / Intel XPU），采样与解码性能提升（12月25日）。对本地部署与自建推理服务是可直接升级的一版。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "needhelp.icu",
+              "url": "https://needhelp.icu/blogs/ai-briefing-2026-12-26/"
+            }
+          ],
+          "tags": [
+            "vLLM",
+            "Qwen4",
+            "本地推理"
+          ],
+          "title": "vLLM 0.36.0 发布"
+        },
+        {
+          "body": "参议院12月20日一致通过、众议院12月21日以 331-0 通过；特朗普12月24日表示「会签署、不会否决」，但截至12月25日下午仍未宣布已签署，若不行动将于1月1日自动成为法律。法案把现行管制写入成文法：最高档「restricted」数据中心芯片禁止向中国等关注国家实体发证，次一档需许可证且国会提前15天审查、对华/澳门出货量不得超过美国本土的50%；生效后60天内 BIS 须出台远程/云端访问许可证规则（堵海外数据中心绕道），一年内出口芯片须带位置验证机制，民事罚款上限升至120万美元或交易额4倍。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "sidley.com",
+              "url": "https://www.sidley.com/en/insights/newsupdates/2026/12/congress-passes-new-ai-chip-export-controls-five-key-takeaways"
+            },
+            {
+              "label": "dailybeltway.com",
+              "url": "https://dailybeltway.com/us-politics/trump-says-hell-sign-ai-chip-export-bill-despite-trade-war-fears/"
+            }
+          ],
+          "tags": [
+            "S.6088",
+            "出口管制",
+            "BIS"
+          ],
+          "title": "S.6088《Export Controls Modernization Act of 2026》进入签署倒计时"
+        },
+        {
+          "body": "中国商务部12月25日回应称必将坚决反制，未点名具体措施与时间表；同周中美贸易休战延长六个月至2027年7月，但美方称出口管制不在休战覆盖内。后续看点是反制落点（稀土、设备、清单）与1月10日中国稀土规则暂停期届满的叠加。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "aiearlyedition.com",
+              "url": "https://www.aiearlyedition.com/tape/china-mofcom-countermeasures-s6088/"
+            }
+          ],
+          "tags": [
+            "商务部",
+            "反制",
+            "稀土"
+          ],
+          "title": "中国商务部回应 S.6088：必将坚决反制"
+        },
+        {
+          "body": "新法与11月19日 BIS 远程访问临时规则针对 ECCN 3A090/4A090 类数据中心加速器及其云端访问，一般不覆盖普通消费级 GPU；GeForce 5060/5060 Ti 在中国合法销售的现状未被新法直接改变。GeForce 5090 完整版早已受既有管制（中国市场为降规版），属旧规则。真正的传导风险是间接的：数据中心芯片与云算力更紧、灰色渠道成本上升，可能继续推高高端卡溢价。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "nortonrosefulbright.com",
+              "url": "https://www.nortonrosefulbright.com/en/insights/publications/2026/12/us-expands-advanced-computing-export-controls-to-address-remote-access-and-diversion-risks"
+            }
+          ],
+          "tags": [
+            "GeForce 5060",
+            "消费级 GPU",
+            "ECCN"
+          ],
+          "title": "新法对消费级显卡的影响：暂无直接冲击"
+        },
+        {
+          "body": "20MW 以上数据中心须在2040年前实现至少70%可再生能源采购，并取消州销售税优惠；36MW 以上「超大规模」项目须开社区听证、签有约束力的社区收益协议，并按每 MW 至少100万美元投入社区基金；超大规模项目许可暂停延长至2027年底（12月24日签署）。意义：AI 算力扩张的电费与社区成本开始被立法硬性内部化，其他州可能跟进，影响美国数据中心选址与电价。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "governor.ny.gov",
+              "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law"
+            }
+          ],
+          "tags": [
+            "数据中心",
+            "纽约州",
+            "能源"
+          ],
+          "title": "纽约州签署数据中心法"
+        }
+      ],
+      "headline": "圣诞假期没有新的闭源旗舰发布，中国开源模型接连上新；真正的重磅是 S.6088 芯片法案——特朗普确认将签署、中国商务部称必将坚决反制，但截至12月25日下午（美东）尚未正式签署。",
+      "soWhat": "模型侧中国开源在假期继续提速但仍是服务器级、且分数多为厂商自报，先别当定论；政策侧 S.6088 一旦签署，云端远程算力这条绕道将被成文法封死，本地消费卡（5060 级别）暂不受直接冲击，但高端卡与云算力的成本曲线只会更陡。接下来一周盯三件事：特朗普是否在1月1日前签署、中国反制的具体落点、BIS 60 天规则的阈值。"
+    }
+  ],
+  "updated": "2026-12-28"
+}
