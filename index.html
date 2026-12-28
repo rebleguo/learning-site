@@ -80,6 +80,24 @@
   #rosterClose{position:absolute;top:10px;right:12px;appearance:none;border:0;background:none;cursor:pointer;
     color:rgba(232,220,192,.75);font-size:22px;line-height:1;padding:6px}
   #rosterClose:hover{color:var(--gold-bright)}
+  /* 加载遮罩：关键图片就绪前盖住整屋，避免闪空屋 */
+  #loader{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;
+    background:radial-gradient(ellipse 90% 70% at 50% 42%,#1b1f33 0%,#10121f 55%,#07080f 100%);
+    transition:opacity .65s ease}
+  #loader.done{opacity:0;pointer-events:none}
+  #loader .star{font-size:30px;color:var(--gold-bright);line-height:1;
+    text-shadow:0 0 18px rgba(243,217,139,.85),0 0 42px rgba(216,178,92,.5);
+    animation:loaderBreathe 2.2s ease-in-out infinite}
+  #loader .lt{font-family:var(--calli);font-size:clamp(26px,6vw,38px);letter-spacing:.22em;text-indent:.22em;
+    color:var(--gold-bright);text-shadow:0 2px 10px rgba(0,0,0,.8),0 0 26px rgba(216,178,92,.35)}
+  #loader .ls{font-size:13px;letter-spacing:.5em;text-indent:.5em;color:rgba(232,220,192,.66)}
+  @keyframes loaderBreathe{0%,100%{opacity:.45;transform:scale(.92) rotate(0deg)}
+    50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
+  @media (prefers-reduced-motion:reduce){
+    #loader{transition:none}
+    #loader .star{animation:none;opacity:.9}
+  }
   @media (max-width:560px){#rosterGrid{grid-template-columns:repeat(2,1fr)}#bubble{font-size:17px}}
   @media (max-width:760px){
     #controls{flex-direction:column}
@@ -90,6 +108,12 @@
 </head>
 <body>
 <canvas id="stage" aria-label="有求必应屋：城堡大厅场景，可拖拽平移、缩放。点击漂浮的魔法书进入知识笔记，点击书桌上的预言家日报进入 AI 简报，点击左右小画切换中央人物，点击中央画框打开名册。"></canvas>
+
+<div id="loader" role="status" aria-label="有求必应屋正在开门">
+  <div class="star" aria-hidden="true">✦</div>
+  <div class="lt">有求必应屋</div>
+  <div class="ls">正 在 开 门 …</div>
+</div>
 
 <nav aria-label="屋内入口">
   <a class="sr-only" href="book.html">魔法书 · 知识笔记</a>
@@ -1135,9 +1159,9 @@ $("btnLandscape").addEventListener("click", async () => {
   } catch (_) { /* 全屏不可用时静默 */ }
 });
 
-/* ---------- 进场动画：0.5s 拉全景，1.0s 回正；用户先动手即取消 ---------- */
-(function intro() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+/* ---------- 进场动画：遮罩淡出后 0.5s 拉全景，1.0s 回正；用户先动手即取消 ---------- */
+function startIntro() {
+  if (REDUCED) {
     applyCam({ x: 1600, y: WORLD.height / 2, zoom: 1 });
     return;
   }
@@ -1148,6 +1172,33 @@ $("btnLandscape").addEventListener("click", async () => {
   window.addEventListener("keydown", cancel, true);
   setTimeout(() => { if (!cancelled) $("btnPanorama").click(); }, 500);
   setTimeout(() => { if (!cancelled) $("btnHome").click(); }, 1000);
+}
+
+/* ---------- 加载遮罩：等关键图片就绪再揭幕，6s 超时兜底 ----------
+   关键图 = 底图/画框/展柜/蒙布展台/魔法书/书桌 + 中央三位人物
+   （GPT 左、Claude 中、DeepSeek 右）；其余 6 位后台预载不阻塞。 */
+(function loader() {
+  const el = document.getElementById("loader");
+  const critical = [imgs.hall, imgs.frame, imgs.standCase, imgs.standCovered,
+    imgs.book, imgs.desk, formImgs.gpt, formImgs.claude, formImgs.deepseek];
+  const waitOne = (img) => new Promise((resolve) => {
+    if (!img || img.complete) return resolve();   /* 已加载完或已失败都不再等 */
+    img.addEventListener("load", resolve, { once: true });
+    img.addEventListener("error", resolve, { once: true });
+  });
+  let revealed = false;
+  const reveal = () => {
+    if (revealed) return;
+    revealed = true;
+    nextActionAt = Math.max(nextActionAt, nowSec() + 4);  /* 小动作别在遮罩后偷跑 */
+    el.classList.add("done");
+    startIntro();
+    setTimeout(() => el.remove(), REDUCED ? 0 : 700);
+  };
+  Promise.race([
+    Promise.all(critical.map(waitOne)),
+    new Promise((resolve) => setTimeout(resolve, 6000)),
+  ]).then(reveal);
 })();
 </script>
 </body>

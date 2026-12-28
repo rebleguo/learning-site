@@ -128,7 +128,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
 .badge.date{background:transparent;color:var(--ink-soft)}
 .entry h3{margin:0 0 8px;font-size:19px;font-weight:900;line-height:1.55;color:#241505}
 .entry .body{margin:0;line-height:1.95;font-size:15px;text-align:justify;color:var(--ink)}
-.entry .body::first-letter{
+.entry .body.dropcap::first-letter{
   font-family:var(--calli);float:left;font-size:44px;line-height:.92;
   padding:5px 8px 0 0;color:#5a3a12;
 }
@@ -267,7 +267,7 @@ function syncDatePicker() {
 }
 function gotoIssue(date, hint) {
   state.date = date;
-  state.query = ""; $("search").value = "";
+  state.category = "all";   /* 换期重置分类筛选；关键词搜索保持不变 */
   $("date-hint").textContent = hint || "";
   render();
 }
@@ -333,9 +333,12 @@ function entryHtml(item) {
   var sources = (e.sources || []).map(function (s) {
     return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.label) + " ↗</a>";
   }).join(" · ");
+  // 首字下沉只给中文开头；英文/数字开头（如 INT4）下沉会吃掉首字母观感
+  var first = String(e.body || "").replace(/^\s+/, "").charAt(0);
+  var dropcap = /[㐀-䶿一-鿿豈-﫿]/.test(first) ? " dropcap" : "";
   return '<article class="entry"><div class="badges">' + badges + "</div>" +
     "<h3>" + esc(e.title) + "</h3>" +
-    '<p class="body">' + esc(e.body) + "</p>" +
+    '<p class="body' + dropcap + '">' + esc(e.body) + "</p>" +
     (tags ? '<div class="tags">' + tags + "</div>" : "") +
     (sources ? '<div class="sources">来源：' + sources + "</div>" : "") +
     "</article>";
