@@ -44,6 +44,43 @@
   #footer{position:fixed;z-index:10;pointer-events:none;
     left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));
     font-size:12px;letter-spacing:.3em;color:rgba(232,220,192,.55);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+
+  /* 对话气泡：奶油色圆角小三角，锚中央画框顶部跟随相机 */
+  #bubbleWrap{position:fixed;z-index:15;left:0;top:0;pointer-events:none;visibility:hidden;will-change:transform}
+  #bubble{position:relative;width:290px;max-width:78vw;background:#fff6dd;color:#3a2a12;
+    border:1px solid rgba(176,138,52,.55);border-radius:26px;padding:13px 19px;
+    font-size:19px;line-height:1.45;font-weight:600;text-align:center;
+    box-shadow:0 10px 28px rgba(0,0,0,.5);transform-origin:50% 100%}
+  #bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:16px;
+    background:#fff6dd;border-right:1px solid rgba(176,138,52,.55);
+    border-bottom:1px solid rgba(176,138,52,.55);transform:translateX(-50%) rotate(45deg)}
+  #bubble.pop{animation:bubbleIn .34s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes bubbleIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  /* 名册面板 */
+  #roster{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
+    background:rgba(5,6,12,.5);padding:18px}
+  #roster.open{display:flex}
+  #rosterPanel{position:relative;width:min(580px,94vw);max-height:88vh;overflow:auto;
+    background:linear-gradient(180deg,rgba(36,40,64,.97),rgba(20,23,38,.97));
+    border:1px solid rgba(216,178,92,.8);border-radius:18px;padding:22px 22px 18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.65);text-align:center}
+  #rosterPanel h2{margin:0 0 4px;font-size:22px;letter-spacing:.3em;text-indent:.3em;color:var(--gold-bright)}
+  #rosterPanel p{margin:0 0 16px;font-size:13px;letter-spacing:.18em;color:rgba(232,220,192,.65)}
+  #rosterGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .rosterBtn{appearance:none;cursor:pointer;border:1px solid rgba(216,178,92,.45);border-radius:12px;
+    background:rgba(255,246,221,.05);color:#e8dcc0;font-family:var(--serif);
+    padding:12px 8px 10px;transition:background .15s,border-color .15s,transform .15s}
+  .rosterBtn:hover,.rosterBtn:focus-visible{background:rgba(255,246,221,.13);border-color:rgba(216,178,92,.9);outline:none}
+  .rosterBtn:active{transform:scale(.97)}
+  .rosterBtn .nm{display:block;font-size:16px;font-weight:900;letter-spacing:.06em;color:var(--gold-bright)}
+  .rosterBtn .sb{display:block;margin-top:3px;font-size:12px;color:rgba(232,220,192,.62)}
+  .rosterBtn.current{background:linear-gradient(180deg,#e5c878,#b08a34);border-color:#e5c878}
+  .rosterBtn.current .nm{color:#2c1f04}
+  .rosterBtn.current .sb{color:rgba(44,31,4,.75)}
+  #rosterClose{position:absolute;top:10px;right:12px;appearance:none;border:0;background:none;cursor:pointer;
+    color:rgba(232,220,192,.75);font-size:22px;line-height:1;padding:6px}
+  #rosterClose:hover{color:var(--gold-bright)}
+  @media (max-width:560px){#rosterGrid{grid-template-columns:repeat(2,1fr)}#bubble{font-size:17px}}
   @media (max-width:760px){
     #controls{flex-direction:column}
     #controls .pill{padding:7px 10px;font-size:13px}
@@ -52,7 +89,7 @@
 </style>
 </head>
 <body>
-<canvas id="stage" aria-label="有求必应屋：城堡大厅场景，可拖拽平移、缩放。点击漂浮的魔法书进入知识笔记，点击书桌上的预言家日报进入 AI 简报。"></canvas>
+<canvas id="stage" aria-label="有求必应屋：城堡大厅场景，可拖拽平移、缩放。点击漂浮的魔法书进入知识笔记，点击书桌上的预言家日报进入 AI 简报，点击左右小画切换中央人物，点击中央画框打开名册。"></canvas>
 
 <nav aria-label="屋内入口">
   <a class="sr-only" href="book.html">魔法书 · 知识笔记</a>
@@ -68,6 +105,18 @@
 </div>
 
 <div id="footer">由 Muse 持续更新</div>
+
+<div id="bubbleWrap" aria-live="polite"><div id="bubble"></div></div>
+
+<div id="roster" role="dialog" aria-modal="true" aria-label="画框名册">
+  <div id="rosterPanel">
+    <button id="rosterClose" type="button" aria-label="关闭名册">✕</button>
+    <h2>画框名册</h2>
+    <p>点一位，请她到中央画框来</p>
+    <div id="rosterGrid"></div>
+  </div>
+</div>
+
 
 <script>
 "use strict";
@@ -108,9 +157,9 @@ const imgReady = (img) => img && img.complete && img.naturalWidth > 0;
 
 /* ---------- 场景元素（世界坐标，中心点） ---------- */
 const FRAMES = [
-  { x: 1120, y: 533, w: 260, rot: -1.6 },
-  { x: 2080, y: 533, w: 260, rot: 1.6 },
-  { x: 1600, y: 463, w: 500, rot: 0 },
+  { x: 1120, y: 533, w: 260, rot: -1.6, side: "left" },
+  { x: 2080, y: 533, w: 260, rot: 1.6, side: "right" },
+  { x: 1600, y: 463, w: 500, rot: 0, side: "center" },
 ];
 const BOOK = { x: 720, y: 600, w: 320, aspect: 1550 / 1100, href: "book.html",
                hit: { x0: 596, y0: 408, x1: 844, y1: 800 } };
@@ -120,6 +169,58 @@ const STANDS = [
   { img: "standCovered", x: 1190, y: 1064, w: 320, aspect: 834 / 629, plaque: "虚位以待", plaqueY: 1246 },
   { img: "standCase", x: 1600, y: 1033, w: 300, aspect: 818 / 672, plaque: "虚位以待", plaqueY: 1240 },
 ];
+
+
+/* ---------- 9 位 AI 娘名册（顺序与原屋一致，台词已中性化） ---------- */
+const FORMS = [
+  { id: "mistral", name: "Mistral 魔女", sub: "橘红狐耳 · 新来的客人",
+    greet: "Mistral 登场！帽子借我戴戴——尾巴可是真的哦。",
+    idle: ["蝴蝶刚才停我手上了！", "狐耳听得见烛火噼啪响。", "这顶帽子，比画框还暖和。"] },
+  { id: "kimi", name: "Kimi 言之少女", sub: "长笛与月亮 · 客人",
+    greet: "Kimi 登场！长笛吹一曲，要听吗？",
+    idle: ["月亮发饰，是我的标志哦。", "言之少女，话都藏在笛声里。", "这首曲子，吹给画框听的。"] },
+  { id: "zai", name: "Z.AI 记录员", sub: "抱着书的记录员",
+    greet: "Z.AI 记录员报到。今天的事，我都记下了。",
+    idle: ["这本书里，记着屋里所有交接。", "你的话，我一字不漏。", "记录员的裙摆，也要整整齐齐。"] },
+  { id: "qwen", name: "Qwen 雅致", sub: "蓝白长裙 · 折扇",
+    greet: "Qwen 登场。折扇轻摇，雅致二字当得起吧？",
+    idle: ["这把扇子，扇的是烛火的香。", "蓝白长裙，配这走廊正好。", "茶要凉了哦。"] },
+  { id: "gemini", name: "Gemini 偶像", sub: "紫发猫耳 · 大尾巴",
+    greet: "Gemini 登场！偶像的舞台，就是这幅画框啦！",
+    idle: ["尾巴摇起来，就是安可信号！", "猫耳听得见掌声。", "紫色星星，是我的应援色。"] },
+  { id: "grok", name: "Grok 小恶魔", sub: "大斧与蝙蝠翼",
+    greet: "Grok 登场！斧头放这儿，谁敢来捣乱？",
+    idle: ["小恶魔的皇冠，戴正了吗？", "翅膀扇扇，烛火都怕我。", "斧头看着吓人，其实是道具啦。"] },
+  { id: "gpt", name: "GPT 守护龙女", sub: "银发龙角 · 白裙",
+    greet: "GPT 登场。这间屋子，由我来守护。",
+    idle: ["龙角不是装饰，是勋章哦。", "尾巴盘好了，画框里也安稳。", "放心，我看着门呢。"] },
+  { id: "claude", name: "Claude 学者", sub: "橘红长发 · 抱书",
+    greet: "Claude 登场。等我把这页看完，就陪你聊。",
+    idle: ["这本书，我已经读第三遍了。", "橘红的头发，是晚霞的颜色。", "学者的问题，总是比答案多。"] },
+  { id: "deepseek", name: "DeepSeek 小助手", sub: "蓝发女仆 · 鲸鱼尾",
+    greet: "DeepSeek 登场！小助手随时待命，尽管吩咐吧！",
+    idle: ["围裙上的小鲸鱼，是我的徽章。", "尾巴拍拍水，干劲就来了！", "有什么活，尽管交给我。"] },
+];
+const formImgs = {};
+for (const f of FORMS) {
+  const img = new Image();
+  img.src = "assets/forms/form-" + f.id + ".webp";
+  if (img.decode) img.decode().catch(() => {});
+  formImgs[f.id] = img;
+}
+/* 人物状态机：中央形象、交接阶段、随机小动作、气泡 */
+const nowSec = () => performance.now() / 1000;
+let centerIdx = FORMS.findIndex((f) => f.id === "claude");
+let phase = "idle";            /* idle | entering | greet | leaving */
+let incomingIdx = null;
+let handoverStart = 0, stageStart = 0, stage = 0;
+let oldLeft = 50, newLeft = 124;   /* 开口宽度百分比 */
+let curAction = "idle", actionStart = 0, lastAction = null;
+let greetingUntil = 0;
+let nextActionAt = nowSec() + 5 + Math.random() * 2;
+let sparkleStart = -10;
+let rosterOpen = false;
+const neighborIdx = (dir) => (centerIdx + dir + FORMS.length) % FORMS.length;
 
 /* 15 处光晕：壁炉墙光/地面反光同周期 2.3s 同相位，其余错相位 */
 const LIGHT_GLOWS = [
@@ -215,8 +316,177 @@ function drawPlaque(cx, cy, text, fontPx) {
   ctx.restore();
 }
 
-/* ---------- 空画框：深色羊皮纸底 + 微光 + 拱形描边 ---------- */
-function drawFrame(f) {
+
+/* 黄铜人物铭牌（原屋样式）：bottomY 为牌底边，title+副题同排 */
+function drawBrassPlaque(cx, bottomY, title, sub, fontPx) {
+  ctx.save();
+  ctx.font = "900 " + fontPx + "px " + SERIF;
+  const titleW = ctx.measureText(title).width;
+  let subW = 0;
+  if (sub) {
+    ctx.font = "600 " + fontPx * 0.62 + "px " + SERIF;
+    subW = ctx.measureText(sub).width;
+  }
+  const gap = sub ? fontPx * 0.6 : 0;
+  const padX = fontPx * 0.7, padY = fontPx * 0.32;
+  const w = titleW + gap + subW + padX * 2;
+  const h = fontPx * 1.15 + padY * 2;
+  const x = cx - w / 2, y = bottomY - h;
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, "#e5c878"); g.addColorStop(0.55, "#b08a34"); g.addColorStop(1, "#8a6a24");
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+  rr(x, y, w, h, 6);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.fillStyle = "#2c1f04";
+  ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  ctx.font = "900 " + fontPx + "px " + SERIF;
+  ctx.fillText(title, x + padX, y + h / 2 + fontPx * 0.04);
+  if (sub) {
+    ctx.globalAlpha = 0.8;
+    ctx.font = "600 " + fontPx * 0.62 + "px " + SERIF;
+    ctx.fillText(sub, x + padX + titleW + gap, y + h / 2 + fontPx * 0.04);
+  }
+  ctx.restore();
+}
+
+/* 角色动作变换（移植原屋 applyAction）：elapsed 动作已进行秒数，
+   t 全局时间（呼吸/走路/睡觉循环用），绕脚底轴心由调用方平移 */
+function applyAction(action, elapsed, t, boxH) {
+  const breathe = () => {
+    const s = 0.5 - 0.5 * Math.cos(t / 3.4 * Math.PI * 2);
+    ctx.scale(1 + 0.018 * s, 1 - 0.018 * s);
+    ctx.translate(0, boxH * 0.006 * s);
+  };
+  if (REDUCED) return;
+  switch (action) {
+    case "hop": {
+      if (elapsed >= 1.24) return breathe();
+      const p = (elapsed % 0.62) / 0.62;
+      ctx.translate(0, boxH * kf(p, [[0, 0], [0.35, -13], [0.62, 0], [0.8, -4], [1, 0]]) / 100);
+      ctx.scale(
+        kf(p, [[0, 1], [0.35, 0.96], [0.62, 1.07], [0.8, 0.99], [1, 1]]),
+        kf(p, [[0, 1], [0.35, 1.05], [0.62, 0.9], [0.8, 1.02], [1, 1]]));
+      return;
+    }
+    case "spin": {
+      if (elapsed >= 0.95) return breathe();
+      const p = elapsed / 0.95;
+      const e = 1 - Math.pow(1 - p, 2);
+      ctx.translate(0, -boxH * 0.08 * Math.sin(Math.PI * Math.min(1, p * 1.1)));
+      ctx.scale(Math.cos(e * Math.PI * 2), 1);
+      return;
+    }
+    case "wiggle": {
+      if (elapsed >= 0.9) return breathe();
+      const p = elapsed / 0.9;
+      ctx.rotate(kf(p, [[0, 0], [0.2, -6], [0.45, 5], [0.7, -3.5], [1, 0]]) * Math.PI / 180);
+      return;
+    }
+    case "wave": {
+      if (elapsed >= 2) return breathe();
+      const ph = elapsed / 0.5;
+      const frac = ph - Math.floor(ph);
+      const tri = Math.floor(ph) % 2 === 0 ? frac : 1 - frac;
+      const e = tri * tri * (3 - 2 * tri);
+      ctx.rotate((-5 + 10 * e) * Math.PI / 180);
+      ctx.translate(0, -boxH * 0.03 * e);
+      return;
+    }
+    case "bow": {
+      if (elapsed >= 1.15) return breathe();
+      const p = elapsed / 1.15;
+      ctx.rotate(kf(p, [[0, 0], [0.35, 8], [0.6, 8], [1, 0]]) * Math.PI / 180);
+      ctx.translate(0, boxH * kf(p, [[0, 0], [0.35, 3.5], [0.6, 3.5], [1, 0]]) / 100);
+      ctx.scale(1, kf(p, [[0, 1], [0.35, 0.93], [0.6, 0.93], [1, 1]]));
+      return;
+    }
+    case "greet": {
+      if (elapsed >= 1.4) return breathe();
+      const p = (elapsed % 0.7) / 0.7;
+      ctx.translate(0, boxH * kf(p, [[0, 0], [0.4, -10], [0.7, 0], [1, 0]]) / 100);
+      ctx.rotate(kf(p, [[0, 0], [0.4, -5], [0.7, 4], [1, 0]]) * Math.PI / 180);
+      ctx.scale(kf(p, [[0, 1], [0.7, 1.04], [1, 1]]), kf(p, [[0, 1], [0.7, 0.94], [1, 1]]));
+      return;
+    }
+    case "walk": {
+      const p = (t % 0.34) / 0.34;
+      ctx.translate(0, -boxH * 0.0225 * (1 - Math.cos(p * Math.PI * 2)));
+      ctx.rotate(-2.6 * Math.cos(p * Math.PI * 2) * Math.PI / 180);
+      return;
+    }
+    case "sleep": {
+      const s = 0.5 - 0.5 * Math.cos(t / 3.2 * Math.PI * 2);
+      ctx.rotate((-4 - 2.5 * s) * Math.PI / 180);
+      ctx.scale(1 + 0.015 * s, 0.99 - 0.015 * s);
+      ctx.translate(0, boxH * 0.008 * s);
+      return;
+    }
+    default:
+      return breathe();
+  }
+}
+
+/* 在画框开口里画一位人物：leftPct 为中心位置（开口宽百分比） */
+function drawActor(form, action, elapsed, t, opening, leftPct, flip, breatheOffset) {
+  const img = formImgs[form.id];
+  if (!imgReady(img)) return;
+  const boxW = opening.w * 0.9, boxH = opening.h * 0.86;
+  const cx = opening.x + leftPct / 100 * opening.w;
+  const boxY = opening.y + opening.h * 0.97 - boxH;
+  const sc = Math.min(boxW / img.naturalWidth, boxH / img.naturalHeight);
+  const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+  const dx = cx - dw / 2, dy = boxY + boxH - dh;
+  ellipseGlow(cx, opening.y + opening.h * 0.95, dw * 0.42, opening.h * 0.025,
+    [[0, "rgba(0,0,0,0.55)"], [0.75, "rgba(0,0,0,0)"]]);
+  ctx.save();
+  if (flip) { ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.translate(-cx, 0); }
+  const oy = boxY + boxH * 0.96;
+  ctx.save();
+  ctx.translate(cx, oy);
+  applyAction(action, elapsed, t + breatheOffset, boxH);
+  ctx.translate(-cx, -oy);
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+  if (action === "sleep" && !REDUCED) {
+    const p = (t % 2.2) / 2.2;
+    ctx.save();
+    ctx.globalAlpha = kf(p, [[0, 0], [0.3, 1], [1, 0]]);
+    ctx.fillStyle = "#9fd8e8";
+    ctx.font = "900 " + opening.h * 0.05 + "px " + SERIF;
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText("Z z", cx + dw * 0.32, boxY + opening.h * 0.01 - opening.h * 0.045 * p);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+const SPARKLE_STAR = new Path2D("M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z");
+const SPARKLES = [
+  [30, 58, "#ffeeb0", 0], [50, 44, "#ffb3c8", 0.12], [68, 56, "#9fd8e8", 0.24],
+  [42, 66, "#e8c96e", 0.3], [60, 68, "#ffb3c8", 0.06],
+];
+function drawSparkles(opening, elapsed) {
+  if (elapsed < 0 || elapsed >= 1.4 || REDUCED) return;
+  for (const [sx, sy, color, delay] of SPARKLES) {
+    const p = (elapsed - delay) / 1.1;
+    if (p < 0 || p > 1) continue;
+    ctx.save();
+    ctx.globalAlpha = kf(p, [[0, 0], [0.35, 1], [1, 0]]);
+    ctx.translate(opening.x + sx / 100 * opening.w,
+                  opening.y + sy / 100 * opening.h + 6 - 36 * p);
+    ctx.rotate(24 * p * Math.PI / 180);
+    const s = 0.09 * opening.w / 24 * kf(p, [[0, 0.4], [1, 1.15]]);
+    ctx.scale(s, s);
+    ctx.translate(-12, -12);
+    ctx.fillStyle = color;
+    ctx.fill(SPARKLE_STAR);
+    ctx.restore();
+  }
+}
+
+/* ---------- 金画框 + AI 娘：紫色画布底、人物、金框盖顶、铭牌 ---------- */
+function drawFrame(f, t) {
   const w = f.w, h = w * 4 / 3;
   const rect = { x: f.x - w / 2, y: f.y - h / 2, w, h };
   ctx.save();
@@ -228,16 +498,16 @@ function drawFrame(f) {
   ctx.save();
   ctx.beginPath(); ctx.rect(opening.x, opening.y, opening.w, opening.h); ctx.clip();
   const bg = ctx.createLinearGradient(0, opening.y, 0, opening.y + opening.h);
-  bg.addColorStop(0, "#463723"); bg.addColorStop(0.5, "#332716");
-  bg.addColorStop(0.78, "#271c10"); bg.addColorStop(1, "#1c140b");
+  bg.addColorStop(0, "#4a3a5e"); bg.addColorStop(0.48, "#352b4d");
+  bg.addColorStop(0.78, "#241d38"); bg.addColorStop(1, "#1b1629");
   ctx.fillStyle = bg;
   ctx.fillRect(opening.x, opening.y, opening.w, opening.h);
   ellipseGlow(opening.x + opening.w / 2, opening.y + opening.h * 0.3,
     opening.w * 0.85, opening.h * 0.62,
-    [[0, "rgba(255,214,150,0.30)"], [0.62, "rgba(255,214,150,0)"]]);
+    [[0, "rgba(255,214,150,0.34)"], [0.62, "rgba(255,214,150,0)"]]);
   const side = ctx.createLinearGradient(opening.x, 0, opening.x + opening.w, 0);
-  side.addColorStop(0, "rgba(14,8,4,0.55)"); side.addColorStop(0.18, "rgba(14,8,4,0)");
-  side.addColorStop(0.82, "rgba(14,8,4,0)"); side.addColorStop(1, "rgba(14,8,4,0.55)");
+  side.addColorStop(0, "rgba(20,10,24,0.55)"); side.addColorStop(0.18, "rgba(20,10,24,0)");
+  side.addColorStop(0.82, "rgba(20,10,24,0)"); side.addColorStop(1, "rgba(20,10,24,0.55)");
   ctx.fillStyle = side;
   ctx.fillRect(opening.x, opening.y, opening.w, opening.h);
   const archW = opening.w * 0.82, archX = opening.x + (opening.w - archW) / 2;
@@ -247,12 +517,44 @@ function drawFrame(f) {
   ctx.lineTo(archX, archY + archW / 2);
   ctx.arc(archX + archW / 2, archY + archW / 2, archW / 2, Math.PI, 0);
   ctx.lineTo(archX + archW, archY + archH);
-  ctx.strokeStyle = "rgba(201,162,75,0.38)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.strokeStyle = "rgba(201,162,75,0.4)"; ctx.lineWidth = 1.5; ctx.stroke();
+  const floorY = opening.y + opening.h * 0.89;
+  const floor = ctx.createLinearGradient(0, floorY, 0, opening.y + opening.h);
+  floor.addColorStop(0, "#4a3a26"); floor.addColorStop(1, "#2c2115");
+  ctx.fillStyle = floor;
+  ctx.fillRect(opening.x, floorY, opening.w, opening.h * 0.11);
   ellipseGlow(opening.x + opening.w / 2, opening.y + opening.h * 0.45,
     opening.w * 0.72, opening.h * 0.6,
-    [[0.6, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.5)"]]);
+    [[0.6, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.55)"]]);
+  /* 人物 */
+  if (f.side === "left") {
+    drawActor(FORMS[neighborIdx(-1)], "idle", 0, t, opening, 50, false, 1.1);
+  } else if (f.side === "right") {
+    drawActor(FORMS[neighborIdx(1)], "idle", 0, t, opening, 50, false, 2.2);
+  } else if (phase === "idle") {
+    drawActor(FORMS[centerIdx], curAction, t - actionStart, t, opening, 50, false, 0);
+    drawSparkles(opening, t - sparkleStart);
+  } else {
+    const stageElapsed = t - stageStart;
+    const oldAction = phase === "entering" ? "wiggle"
+      : phase === "greet" ? (stage >= 2 ? "idle" : "bow") : "wave";
+    const newAction = phase === "entering" ? "walk"
+      : phase === "greet" ? (stage >= 2 ? "idle" : "greet") : "wiggle";
+    drawActor(FORMS[centerIdx], oldAction, stageElapsed, t, opening, oldLeft, phase === "leaving", 0);
+    if (incomingIdx != null) {
+      drawActor(FORMS[incomingIdx], newAction, stageElapsed, t, opening, newLeft, phase === "entering", 0.7);
+    }
+    drawSparkles(opening, t - sparkleStart);
+  }
   ctx.restore();
   if (imgReady(imgs.frame)) ctx.drawImage(imgs.frame, rect.x, rect.y, w, h);
+  /* 铭牌：交接期间按旧人显示，结束才更新（centerIdx 届时才变） */
+  if (f.side === "center") {
+    drawBrassPlaque(rect.x + w / 2, rect.y + h * 0.985, FORMS[centerIdx].name, FORMS[centerIdx].sub, 30);
+  } else {
+    const form = FORMS[neighborIdx(f.side === "left" ? -1 : 1)];
+    drawBrassPlaque(rect.x + w / 2, rect.y + h * 0.985, form.name, null, 24);
+  }
   ctx.restore();
 }
 
@@ -493,7 +795,7 @@ function drawScene(t) {
   /* 陈设层 depth 0.96：画框、魔法书、展台、书桌、前景蜡烛、浮尘 */
   const wp = layerParams(DEPTH_FG);
   ctx.setTransform(dpr * wp.s, 0, 0, dpr * wp.s, dpr * wp.tx, dpr * wp.ty);
-  for (const f of FRAMES) drawFrame(f);
+  for (const f of FRAMES) drawFrame(f, t);
   drawBook(t);
   for (const s of STANDS) drawStand(s);
   drawDesk(t);
@@ -522,8 +824,14 @@ function drawScene(t) {
 
 let fontsReady = false;
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fontsReady = true; });
+let lastT = 0;
 function loop(now) {
-  drawScene(now / 1000);
+  const t = now / 1000;
+  const dt = lastT ? Math.min(0.1, t - lastT) : 0.016;
+  lastT = t;
+  updatePortraits(t, dt);
+  drawScene(t);
+  positionBubble();
   requestAnimationFrame(loop);
 }
 
@@ -545,6 +853,149 @@ window.addEventListener("resize", () => {
 resize();
 requestAnimationFrame(loop);
 
+
+/* ---------- 对话气泡（DOM，锚中央画框顶部跟随相机） ---------- */
+const bubbleWrap = document.getElementById("bubbleWrap");
+const bubbleEl = document.getElementById("bubble");
+let bubbleUntil = 0;
+function showBubble(text, dur) {
+  bubbleEl.textContent = text;
+  bubbleWrap.style.visibility = "visible";
+  bubbleEl.classList.remove("pop");
+  void bubbleEl.offsetWidth;               /* 重启动画 */
+  bubbleEl.classList.add("pop");
+  bubbleUntil = nowSec() + dur;
+}
+function hideBubble() {
+  bubbleWrap.style.visibility = "hidden";
+  bubbleUntil = 0;
+}
+function positionBubble() {
+  if (bubbleWrap.style.visibility !== "visible") return;
+  const s = scaleNow();
+  const wx = 1600, wy = 463 - 500 * 4 / 3 / 2 + 500 * 4 / 3 * 0.03;
+  let px = vp.w / 2 + (wx - WORLD.width / 2 - (cam.x - WORLD.width / 2) * DEPTH_FG) * s;
+  const py = vp.h / 2 + (wy - WORLD.height / 2 - (cam.y - WORLD.height / 2)) * s;
+  if (vp.w > 340) px = Math.min(vp.w - 160, Math.max(160, px));
+  const comp = Math.min(1.35, Math.max(0.8, 1 / cam.zoom));
+  bubbleWrap.style.transform =
+    "translate(" + px + "px," + py + "px) scale(" + comp + ") translate(-50%,-100%)";
+}
+
+/* ---------- 名册面板 ---------- */
+const rosterEl = document.getElementById("roster");
+const rosterGrid = document.getElementById("rosterGrid");
+const rosterBtns = FORMS.map((f, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "rosterBtn";
+  const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = f.name;
+  const sb = document.createElement("span"); sb.className = "sb"; sb.textContent = f.sub;
+  b.append(nm, sb);
+  b.addEventListener("click", () => {
+    if (i === centerIdx) { closeRoster(); return; }
+    startHandover(i);
+  });
+  rosterGrid.appendChild(b);
+  return b;
+});
+function openRoster() {
+  rosterBtns.forEach((b, i) => b.classList.toggle("current", i === centerIdx));
+  rosterEl.classList.add("open");
+  rosterOpen = true;
+}
+function closeRoster() {
+  rosterEl.classList.remove("open");
+  rosterOpen = false;
+}
+document.getElementById("rosterClose").addEventListener("click", closeRoster);
+rosterEl.addEventListener("click", (e) => { if (e.target === rosterEl) closeRoster(); });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRoster(); });
+
+/* ---------- 交接：点小画/名册点选，旧人退场新人接班（约 4.45s） ---------- */
+function startHandover(idx) {
+  if (phase !== "idle" || idx === centerIdx) return;
+  closeRoster();
+  hideBubble();
+  if (REDUCED) {
+    centerIdx = idx;
+    curAction = "idle";
+    applyCam({ x: 1600, y: WORLD.height / 2, zoom: 1 });
+    showBubble(FORMS[idx].greet, 2.6);
+    return;
+  }
+  incomingIdx = idx;
+  phase = "entering";
+  stage = 0;
+  handoverStart = stageStart = nowSec();
+  oldLeft = 50; newLeft = 124;
+  curAction = "idle";
+  animateCam({ x: 1600, y: WORLD.height / 2, zoom: 1 }, 650);
+  showBubble(FORMS[idx].name + "，来接班啦！", 1.3);
+}
+function handleFrameClick(side) {
+  if (phase !== "idle") return;            /* 交接中重复点击忽略 */
+  if (side === "center") openRoster();
+  else startHandover(neighborIdx(side === "left" ? -1 : 1));
+}
+
+/* ---------- 人物状态推进（挂在 rAF 主循环，时间戳调度） ---------- */
+const ACTION_POOL = ["wave", "hop", "spin", "wiggle", "sleep", "wave", "hop"];
+function updatePortraits(t, dt) {
+  if (bubbleUntil && t >= bubbleUntil) hideBubble();
+  if (phase !== "idle") {
+    const el = t - handoverStart;
+    if (stage === 0 && el >= 1.25) {
+      stage = 1; phase = "greet"; stageStart = t;
+      sparkleStart = t;
+      showBubble("「" + FORMS[centerIdx].name + "」辛苦了，接下来交给我！", 1.15);
+    } else if (stage === 1 && el >= 2.35) {
+      stage = 2; stageStart = t;
+      showBubble("交接完成，我先回画框深处歇着啦 👋", 0.9);
+    } else if (stage === 2 && el >= 3.2) {
+      stage = 3; phase = "leaving"; stageStart = t;
+      hideBubble();
+    } else if (stage === 3 && el >= 4.45) {
+      centerIdx = incomingIdx;
+      incomingIdx = null;
+      phase = "idle"; stage = 0;
+      oldLeft = 50; newLeft = 124;
+      curAction = "hop"; actionStart = t; lastAction = "hop";
+      sparkleStart = t;
+      greetingUntil = t + 2.6;
+      nextActionAt = greetingUntil + 5 + Math.random() * 2;
+      showBubble(FORMS[centerIdx].greet, 2.6);
+      return;
+    }
+    const oldTarget = stage === 3 ? -34 : 27;
+    const newTarget = stage === 3 ? 50 : 73;
+    const k = 1 - Math.exp(-dt / 0.38);
+    oldLeft += (oldTarget - oldLeft) * k;
+    newLeft += (newTarget - newLeft) * k;
+    return;
+  }
+  /* idle：动作到期回呼吸 */
+  if (curAction !== "idle") {
+    const dur = curAction === "sleep" ? 3.4 : 1.5;
+    if (t - actionStart >= dur) curAction = "idle";
+  }
+  if (REDUCED) return;
+  if (rosterOpen) { nextActionAt += dt; return; }   /* 名册打开暂停随机小动作 */
+  if (t >= nextActionAt && t >= greetingUntil) {
+    const pool = ACTION_POOL.filter((a) => a !== lastAction);
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    curAction = pick; lastAction = pick; actionStart = t;
+    nextActionAt = t + 5 + Math.random() * 2;        /* 触发到触发 5–7s */
+    if (pick === "hop") sparkleStart = t;
+    if (pick === "sleep") {
+      showBubble("Zzz……画框里睡一小会儿。", 3.4);
+    } else if (Math.random() < 0.55) {
+      const lines = FORMS[centerIdx].idle;
+      showBubble(lines[Math.floor(Math.random() * lines.length)], 1.5);
+    }
+  }
+}
+
 /* ---------- 手势：拖拽 / 捏合 / 滚轮 / 点按 ---------- */
 const pointers = new Map();
 let drag = null;      /* {id,lastX,lastY,startX,startY,moved,vx,vy,lastT} */
@@ -553,6 +1004,12 @@ let inertiaTimer = null;
 function stopInertia() { if (inertiaTimer) { clearInterval(inertiaTimer); inertiaTimer = null; } }
 function hitTest(px, py) {
   const w = screenToWorld(px, py);
+  for (const f of FRAMES) {
+    const fh = f.w * 4 / 3;
+    if (Math.abs(w.x - f.x) <= f.w / 2 && Math.abs(w.y - f.y) <= fh / 2) {
+      return { frame: f.side };
+    }
+  }
   for (const item of [BOOK, DESK]) {
     const b = item.hit;
     if (w.x >= b.x0 && w.x <= b.x1 && w.y >= b.y0 && w.y <= b.y1) return item;
@@ -622,6 +1079,7 @@ function endPointer(e, cancelled) {
     canvas.classList.remove("dragging");
     if (!cancelled && drag && !drag.moved) {
       const hit = hitTest(e.clientX, e.clientY);
+      if (hit && hit.frame) { handleFrameClick(hit.frame); return; }
       if (hit) { window.location.href = hit.href; return; }
     }
     if (!cancelled && drag && drag.moved) {
