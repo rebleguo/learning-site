@@ -94,6 +94,7 @@
 <nav aria-label="屋内入口">
   <a class="sr-only" href="book.html">魔法书 · 知识笔记</a>
   <a class="sr-only" href="prophet.html">预言家日报 · AI 简报</a>
+  <a class="sr-only" href="https://rebleguo-game.go.altare.global/">玻璃展柜 · 21 点牌局</a>
 </nav>
 
 <div id="controls" role="group" aria-label="视角控制">
@@ -165,9 +166,13 @@ const BOOK = { x: 720, y: 600, w: 320, aspect: 1550 / 1100, href: "book.html",
                hit: { x0: 596, y0: 408, x1: 844, y1: 800 } };
 const DESK = { x: 2280, y: 969, w: 640, aspect: 850 / 1100, href: "prophet.html",
                hit: { x0: 2010, y0: 748, x1: 2550, y1: 1214 } };
+const CASE = { img: "standCase", x: 1600, y: 1033, w: 300, aspect: 818 / 672,
+               plaque: "21 点 · 点开牌局", plaqueY: 1240,
+               href: "https://rebleguo-game.go.altare.global/",
+               hit: { x0: 1440, y0: 900, x1: 1760, y1: 1170 } };
 const STANDS = [
   { img: "standCovered", x: 1190, y: 1064, w: 320, aspect: 834 / 629, plaque: "虚位以待", plaqueY: 1246 },
-  { img: "standCase", x: 1600, y: 1033, w: 300, aspect: 818 / 672, plaque: "虚位以待", plaqueY: 1240 },
+  CASE,
 ];
 
 
@@ -610,6 +615,10 @@ function drawStand(s) {
   const h = s.w * s.aspect;
   const rect = { x: s.x - s.w / 2, y: s.y - h / 2, w: s.w, h };
   ellipseGlow(s.x, rect.y + h * 0.995, s.w * 0.43, h * 0.035, SHADOW_STOPS);
+  if (s.href && hoverTarget === s) {
+    ellipseGlow(s.x, s.y, s.w * 0.62, h * 0.55,
+      [[0, "rgba(255,214,130,0.4)"], [0.7, "rgba(255,190,90,0.12)"], [1, "rgba(255,190,90,0)"]], 0.9);
+  }
   if (imgReady(imgs[s.img])) ctx.drawImage(imgs[s.img], rect.x, rect.y, s.w, h);
   drawPlaque(s.x, s.plaqueY, s.plaque, 22);
 }
@@ -1010,7 +1019,7 @@ function hitTest(px, py) {
       return { frame: f.side };
     }
   }
-  for (const item of [BOOK, DESK]) {
+  for (const item of [BOOK, DESK, CASE]) {
     const b = item.hit;
     if (w.x >= b.x0 && w.x <= b.x1 && w.y >= b.y0 && w.y <= b.y1) return item;
   }
