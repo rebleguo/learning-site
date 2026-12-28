@@ -3,363 +3,735 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>有求必应屋 · 知识笔记</title>
-<meta name="description" content="有求必应屋——一本持续生长的魔法书，收录《主人的魔法书》知识笔记。">
+<title>有求必应屋</title>
+<meta name="description" content="有求必应屋——一间持续生长的魔法屋子：漂浮的魔法书收录知识笔记，书桌上的预言家日报每日更新 AI 简报。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --gold:#d8b25c; --gold-bright:#f3d98b; --ink:#3a2413; --ink-soft:#5a3d22;
-  --calli:"Ma Shan Zheng","Zhi Mang Xing","KaiTi","STKaiti","Kaiti SC",serif;
-  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
-  --latin:"Cinzel Decorative","Times New Roman",serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{
-  margin:0;overflow:hidden;background:#0b0705;color:#e8dcc0;
-  font-family:var(--serif);
-}
-.bg{position:fixed;inset:0;background:url("assets/library.webp") center/cover no-repeat;filter:saturate(1.05)}
-.bg::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(ellipse 90% 70% at 50% 42%,rgba(0,0,0,.08) 0%,rgba(5,2,0,.55) 72%,rgba(0,0,0,.88) 100%),
-  linear-gradient(180deg,rgba(10,4,0,.45),transparent 30%,transparent 62%,rgba(0,0,0,.75));}
-#dust{position:fixed;inset:0;pointer-events:none;z-index:3}
-.glow{position:fixed;width:46vmax;height:46vmax;border-radius:50%;pointer-events:none;z-index:2;
-  background:radial-gradient(circle,rgba(255,176,66,.20) 0%,rgba(255,140,40,.07) 42%,transparent 68%);
-  animation:flicker 4.2s ease-in-out infinite}
-.glow.l{left:-16vmax;bottom:-20vmax}.glow.r{right:-16vmax;bottom:-18vmax;animation-delay:-2.1s}
-@keyframes flicker{0%,100%{opacity:.85;transform:scale(1)}38%{opacity:1;transform:scale(1.035)}62%{opacity:.72;transform:scale(.985)}}
-.stage{position:relative;z-index:5;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px 10px}
-.book-wrap{perspective:2200px;width:min(94vw,720px)}
-.book{
-  position:relative;width:100%;height:min(82dvh,860px);min-height:480px;
-  transform-style:preserve-3d;
-  filter:drop-shadow(0 34px 44px rgba(0,0,0,.75)) drop-shadow(0 6px 14px rgba(0,0,0,.6));
-}
-/* 书脊与书页侧边厚度 */
-.book::before{content:"";position:absolute;inset:6px -7px 6px auto;width:14px;border-radius:0 4px 4px 0;
-  background:repeating-linear-gradient(180deg,#e9d9ae 0 2px,#c9b07c 2px 3px,#f2e4bc 3px 5px);
-  box-shadow:inset -3px 0 5px rgba(90,60,20,.55);z-index:0}
-.book::after{content:"";position:absolute;left:10px;right:-4px;bottom:-7px;height:12px;border-radius:0 0 5px 5px;
-  background:repeating-linear-gradient(90deg,#e9d9ae 0 2px,#c9b07c 2px 3px,#f2e4bc 3px 5px);
-  box-shadow:inset 0 -3px 5px rgba(90,60,20,.5);z-index:0}
-/* ---------- 封面 ---------- */
-.cover{
-  position:absolute;inset:0;z-index:6;cursor:pointer;border-radius:6px 14px 14px 6px;
-  background:url("assets/cover.webp") center/cover no-repeat;
-  transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;
-  transition:transform 1.35s cubic-bezier(.32,.72,.24,1),opacity .5s ease 1s;
-  box-shadow:inset 0 0 0 2px rgba(216,178,92,.25),inset 14px 0 26px rgba(0,0,0,.65),inset 0 0 90px rgba(0,0,0,.55);
-}
-.cover::before{content:"";position:absolute;inset:0;border-radius:inherit;
-  background:linear-gradient(105deg,rgba(255,220,150,.14) 0%,transparent 34%,transparent 70%,rgba(0,0,0,.35) 100%)}
-.cover.open{transform:rotateY(-168deg);opacity:0;pointer-events:none}
-.cover-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 10% 7%}
-.cover .latin{font-family:var(--latin);letter-spacing:.42em;text-indent:.42em;font-size:clamp(10px,2.4vw,14px);color:var(--gold);
-  text-shadow:0 1px 2px #000,0 0 14px rgba(216,178,92,.45)}
-.cover h1{
-  margin:.16em 0 .08em;font-family:var(--calli);font-weight:400;
-  font-size:clamp(46px,11.5vw,88px);line-height:1.15;letter-spacing:.06em;
-  background:linear-gradient(180deg,#ffeeb8 0%,#f3d98b 34%,#c99b3f 58%,#8a6420 78%,#e9cd82 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 1px rgba(0,0,0,.9)) drop-shadow(0 0 22px rgba(216,178,92,.28));
-}
-.cover .sub{font-family:var(--calli);font-size:clamp(17px,4.4vw,24px);color:#e6cf96;letter-spacing:.34em;text-indent:.34em;
-  text-shadow:0 1px 3px #000}
-.cover .hint{margin-top:auto;font-size:13px;letter-spacing:.5em;text-indent:.5em;color:rgba(243,217,139,.85);
-  text-shadow:0 1px 3px #000;animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-/* ---------- 内页 ---------- */
-.pages{position:absolute;inset:0;z-index:2;border-radius:6px 14px 14px 6px;overflow:hidden;
-  background:#e8d5a8 url("assets/parchment.webp") center/cover;
-  box-shadow:inset 22px 0 34px rgba(94,58,18,.5),inset -8px 0 18px rgba(94,58,18,.28),
-             inset 0 14px 24px rgba(94,58,18,.32),inset 0 -16px 26px rgba(94,58,18,.38),
-             inset 0 0 0 1px rgba(120,84,34,.35)}
-.pages::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
-  background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 58%,rgba(101,62,16,.30) 100%)}
-.sheet{position:absolute;inset:0;z-index:3;padding:clamp(26px,5.5%,48px) clamp(24px,7%,56px) 54px;
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(122,84,34,.55) transparent;
-  color:var(--ink);transform-origin:left center;will-change:transform,opacity}
-.sheet::-webkit-scrollbar{width:5px}.sheet::-webkit-scrollbar-thumb{background:rgba(122,84,34,.5);border-radius:3px}
-.sheet.flip-next{animation:flipNext .62s cubic-bezier(.4,.1,.3,1)}
-.sheet.flip-prev{animation:flipPrev .62s cubic-bezier(.4,.1,.3,1)}
-@keyframes flipNext{0%{transform:rotateY(0);opacity:1}46%{transform:rotateY(-88deg) skewY(-1.2deg);opacity:.25;filter:brightness(.82)}54%{transform:rotateY(88deg) skewY(1.2deg);opacity:.25;filter:brightness(.9)}100%{transform:rotateY(0);opacity:1}}
-@keyframes flipPrev{0%{transform:rotateY(0);opacity:1}46%{transform:rotateY(88deg) skewY(1.2deg);opacity:.25;filter:brightness(.82)}54%{transform:rotateY(-88deg) skewY(-1.2deg);opacity:.25;filter:brightness(.9)}100%{transform:rotateY(0);opacity:1}}
-.kicker{font-family:var(--latin);font-size:11px;letter-spacing:.38em;text-indent:.38em;text-align:center;color:#8a6420}
-.page-title{font-family:var(--calli);font-weight:400;text-align:center;color:#46290e;
-  font-size:clamp(27px,6.4vw,40px);line-height:1.3;margin:.22em 0 .1em;
-  text-shadow:0 1px 0 rgba(255,244,200,.65)}
-.divider{display:block;width:min(80%,430px);aspect-ratio:5.2/1;object-fit:cover;object-position:center;
-  margin:6px auto 16px;mix-blend-mode:multiply;opacity:.92;
-  filter:invert(1) grayscale(.3) sepia(.9) saturate(1.7) hue-rotate(-10deg) brightness(1.03);
-  -webkit-mask-image:radial-gradient(ellipse 72% 96% at 50% 50%,#000 62%,transparent 98%);
-          mask-image:radial-gradient(ellipse 72% 96% at 50% 50%,#000 62%,transparent 98%)}
-.body p{font-size:clamp(15.5px,2.6vw,17.5px);line-height:1.95;margin:0 0 1.05em;text-align:justify;
-  text-indent:2em;color:#402a14}
-.body p:first-of-type{text-indent:0}
-.body p:first-of-type::first-letter{
-  font-family:var(--calli);font-size:2.9em;line-height:1;float:left;
-  padding:.06em .14em 0 0;color:#7a4d12;text-shadow:0 1px 0 rgba(255,244,200,.7)}
-.toc{list-style:none;margin:6px 0 0;padding:0}
-.toc li{margin:0}
-.toc button{width:100%;display:flex;align-items:baseline;gap:.6em;background:none;border:0;cursor:pointer;
-  padding:.52em .2em;font-family:var(--serif);color:#402a14;text-align:left;border-bottom:1px dotted rgba(122,84,34,.4)}
-.toc button:hover,.toc button:focus-visible{background:rgba(146,102,36,.12);outline:none}
-.toc .no{font-family:var(--latin);font-size:12px;color:#8a6420;min-width:2.2em}
-.toc .t{font-size:clamp(15px,3.4vw,17px);font-weight:600}
-.toc .dots{flex:1;border-bottom:1px dotted rgba(122,84,34,.55);transform:translateY(-3px)}
-.toc .pg{font-family:var(--latin);font-size:12px;color:#8a6420}
-.colophon{text-align:center}
-.colophon .big{font-family:var(--calli);font-size:clamp(30px,7vw,44px);color:#46290e;margin:.4em 0 .2em}
-.colophon p{text-indent:0;text-align:center}
-.edge{position:absolute;top:0;bottom:0;width:13%;z-index:5;cursor:pointer;background:transparent;border:0;padding:0}
-.edge.left{left:0}.edge.right{right:0}
-.edge:focus-visible{outline:2px solid rgba(216,178,92,.7);outline-offset:-4px}
-.pageno{position:absolute;left:0;right:0;bottom:16px;z-index:5;text-align:center;pointer-events:none;
-  font-family:var(--latin);font-size:12px;letter-spacing:.3em;text-indent:.3em;color:#7a5518}
-/* ---------- 控制条 ---------- */
-.controls{margin-top:16px;display:flex;align-items:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .6s ease .35s}
-.controls.show{opacity:1;pointer-events:auto}
-.controls button{
-  font-family:var(--calli);font-size:17px;letter-spacing:.18em;color:var(--gold-bright);
-  background:linear-gradient(180deg,rgba(74,48,18,.88),rgba(40,24,8,.92));
-  border:1px solid rgba(216,178,92,.55);border-radius:999px;padding:8px 22px 9px;cursor:pointer;
-  box-shadow:0 4px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,226,160,.35);transition:transform .15s,filter .15s}
-.controls button:hover:not(:disabled){filter:brightness(1.22);transform:translateY(-1px)}
-.controls button:disabled{opacity:.32;cursor:default}
-.controls .pos{font-family:var(--latin);font-size:12px;letter-spacing:.24em;color:rgba(243,217,139,.85);min-width:74px;text-align:center}
-.foot{margin-top:10px;font-size:12px;letter-spacing:.14em;color:rgba(232,220,192,.62);text-align:center;text-shadow:0 1px 3px #000}
-@media (max-width:560px){
-  .book{height:min(80dvh,860px);min-height:440px}
-  .sheet{padding:24px 22px 52px}
-  .controls button{padding:7px 17px 8px;font-size:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  .cover,.sheet,.glow,.cover .hint{animation:none!important;transition-duration:.01s!important}
-}
+  :root{
+    --gold:#e8c96e; --gold-bright:#f3d98b; --navy:rgba(29,32,48,.88);
+    --calli:"Ma Shan Zheng","KaiTi","STKaiti","Kaiti SC",serif;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{margin:0;overflow:hidden;background:#0d0f16;color:#e8dcc0;font-family:var(--serif)}
+  #stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+  #stage.dragging{cursor:grabbing}
+  #stage.hot{cursor:pointer}
+  .plaque{
+    position:fixed;z-index:10;pointer-events:none;
+    background:linear-gradient(180deg,rgba(38,42,64,.92),rgba(22,25,40,.92));
+    border:1px solid rgba(216,178,92,.75);border-radius:10px;
+    box-shadow:0 4px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.35);
+    color:var(--gold-bright);
+  }
+  #titlePlaque{top:calc(12px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));
+    padding:8px 20px 10px;text-align:center}
+  #titlePlaque .name{font-family:var(--calli);font-size:clamp(22px,3.4vw,32px);line-height:1.15;letter-spacing:.14em;text-indent:.14em}
+  #titlePlaque .sub{font-size:11px;letter-spacing:.42em;text-indent:.42em;color:rgba(232,201,110,.75);margin-top:2px}
+  .pill{
+    appearance:none;border:1px solid rgba(216,178,92,.7);background:var(--navy);
+    color:var(--gold);border-radius:999px;padding:8px 16px;
+    font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.14em;text-indent:.14em;
+    cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.5);transition:background .18s,color .18s,transform .18s;
+    user-select:none;-webkit-user-select:none;
+  }
+  .pill:hover,.pill:focus-visible{background:rgba(52,56,84,.95);color:var(--gold-bright);outline:none}
+  .pill:active{transform:scale(.96)}
+  #controls{position:fixed;z-index:10;display:flex;gap:8px;
+    right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+  #controls .pill{padding:8px 14px;min-width:44px}
+  #entries{position:fixed;z-index:10;display:flex;gap:12px;left:50%;transform:translateX(-50%);
+    bottom:calc(16px + env(safe-area-inset-bottom))}
+  #entries .pill{font-family:var(--calli);font-size:19px;padding:9px 26px 11px;letter-spacing:.2em;text-indent:.2em;
+    border-color:rgba(243,217,139,.85);color:var(--gold-bright);
+    box-shadow:0 4px 18px rgba(0,0,0,.55),0 0 18px rgba(255,190,84,.16)}
+  #footer{position:fixed;z-index:10;pointer-events:none;
+    left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));
+    font-size:12px;letter-spacing:.3em;color:rgba(232,220,192,.55);text-shadow:0 1px 6px rgba(0,0,0,.9)}
+  @media (max-width:760px){
+    #controls{flex-direction:column;bottom:calc(78px + env(safe-area-inset-bottom))}
+    #controls .pill{padding:7px 10px;font-size:13px}
+    #footer{display:none}
+    #titlePlaque{padding:6px 14px 8px}
+  }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="glow l" aria-hidden="true"></div>
-<div class="glow r" aria-hidden="true"></div>
-<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="stage" aria-label="有求必应屋：城堡大厅场景，可拖拽平移、缩放。点击漂浮的魔法书进入知识笔记，点击书桌上的预言家日报进入 AI 简报。"></canvas>
 
-<main class="stage">
-  <div class="book-wrap">
-    <div class="book" id="book">
-      <section class="pages" aria-label="魔法书内页">
-        <article class="sheet" id="sheet"></article>
-        <button class="edge left" id="edgePrev" aria-label="上一页"></button>
-        <button class="edge right" id="edgeNext" aria-label="下一页"></button>
-        <div class="pageno" id="pageno"></div>
-      </section>
-      <section class="cover" id="cover" role="button" tabindex="0" aria-label="打开有求必应屋">
-        <div class="cover-inner">
-          <div class="latin">THE ROOM OF REQUIREMENT</div>
-          <h1>有求必应屋</h1>
-          <div class="sub">知 识 笔 记</div>
-          <div class="hint">轻 点 封 面 · 翻 开 此 书</div>
-        </div>
-      </section>
-    </div>
-  </div>
+<div class="plaque" id="titlePlaque" aria-hidden="true">
+  <div class="name">有求必应屋</div>
+  <div class="sub">城堡大厅</div>
+</div>
 
-  <nav class="controls" id="controls" aria-label="翻页">
-    <button id="btnPrev" type="button">上一页</button>
-    <span class="pos" id="pos"></span>
-    <button id="btnNext" type="button">下一页</button>
-  </nav>
-  <footer class="foot">内容来自《主人的魔法书》「知识笔记」 · 由 Muse 持续更新</footer>
-</main>
+<nav id="entries" aria-label="快捷入口">
+  <a class="pill" href="book.html">魔法书</a>
+  <a class="pill" href="prophet.html">预言家日报</a>
+</nav>
+
+<div id="controls" role="group" aria-label="视角控制">
+  <button class="pill" id="btnPanorama" type="button">全景</button>
+  <button class="pill" id="btnHome" type="button">回正</button>
+  <button class="pill" id="btnZoomIn" type="button" aria-label="放大">＋</button>
+  <button class="pill" id="btnZoomOut" type="button" aria-label="缩小">－</button>
+  <button class="pill" id="btnLandscape" type="button">横屏</button>
+</div>
+
+<div id="footer">由 Muse 持续更新</div>
+
 <script>
 "use strict";
-const NOTES = [
-{title:"模型分类速记",body:`大模型按用途分：语言模型（聊天、写代码）、图像生成、视频生成、音频（语音合成/转写）、多模态（看图说话）。
+/* =====================================================================
+   有求必应屋 · 首页（城堡大厅）
+   世界画布 3200×1280，屏幕是一扇可平移缩放的窗；整屋画在一张
+   屏幕尺寸 Canvas 上逐帧绘制。底图与展台/画框为原图素材，火焰、
+   光晕、前景蜡烛、浮尘、暗角为程序绘制；魔法书与书桌日报为
+   同风格新元素。相机/手势参数沿用原屋定版方案。
+   ===================================================================== */
 
-按部署分：云端 API（Gemini、Groq 这类，allen 只用免费档）和本地开源权重（下载到自己显卡上跑，如 Qwen 系列）。本地跑的门槛主要是显存，量化是把模型「压缩」到装得下，代价是略损精度。`},
-{title:"3D 原理速记",body:`真 3D 是在电脑里搭一个虚拟舞台：模型（网格）是演员，材质/贴图是戏服，灯光是舞台灯，相机是观众的眼睛，每帧重新渲染一遍。
+const WORLD = { width: 3200, height: 1280 };
+const DEPTH_BG = 0.78, DEPTH_FG = 0.96;
+const SERIF = '"Noto Serif SC","Songti SC","STSong",serif';
+const CALLI = '"Ma Shan Zheng","KaiTi","STKaiti",serif';
 
-AI 办公室用的就是这套（Three.js）：卡通渲染（MeshToonMaterial 三阶渐变）+ 描边 + 泛光。2.5D 则是分层图片假装立体——有求必应屋的教训：手机上多层透明图缩放会闪烁掉块，解法是整景画进一张 Canvas。`},
-{title:"显存预算速记",body:`allen 的本机：RTX 3060 Ti，8GB 显存 + 32GB 内存。
+const canvas = document.getElementById("stage");
+const ctx = canvas.getContext("2d");
 
-估算口诀：模型参数量 × 每参数字节数 ≈ 权重占用。7B 模型 FP16 约 14GB（装不下），Q4 量化约 4GB（可跑）；还要给上下文（KV cache）和推理开销留余量。装不下时可以把一部分层卸载到内存（offload），代价是变慢。简报里每个本地部署条目都要按这台机器给结论：可跑 / 勉强 / 跑不了。`},
-{title:"端口、域名与隧道速记（2026-12-27）",body:`端口是服务器这栋楼的窗口编号：域名/IP 负责找到楼，端口负责找到楼里哪个服务。一个对外端口同一时间只能站一个服务——咱们服务器的对外端口已被 SSH 占用，所以网页服务需要再开一扇门。内部端口（8080、3000 这类）自己随便编、不要钱，但外面直接够不着。
+/* ---------- 图片预加载 ---------- */
+const IMG_SRC = {
+  hall: "assets/hall-bg.webp",
+  frame: "assets/gilt-frame.webp",
+  standCase: "assets/stand-case.webp",
+  standCovered: "assets/stand-covered.webp",
+  book: "assets/floating-book.webp",
+  desk: "assets/desk-prophet.webp",
+};
+const imgs = {};
+for (const [k, src] of Object.entries(IMG_SRC)) {
+  const img = new Image();
+  img.src = src;
+  if (img.decode) img.decode().catch(() => {});
+  imgs[k] = img;
+}
+const imgReady = (img) => img && img.complete && img.naturalWidth > 0;
 
-Altare 的账：额外端口槽位 11.25 bolts 一次性买断、永久留在团队池，一台服务器最多分配 30 个槽位；端口挂着用不另收费，摘下后若要保留具体号码闲置，才收 0.25 bolts/天。
-
-域名是给人记的招牌，DNS 是把名字翻译成地址的电话簿，域名本身不含端口。自己的域名子域名近乎无限，因为电话簿归自己管；免费的只有子域名（借住在别人名下）。Altare 每台服务器给最多 5 个 go.altare.global 免费名字，HTTPS 类型带证书、能把端口号藏起来。名字和端口是两个独立额度：30 扇门、5 块名牌，没名牌的门报号码照样能进。
-
-一个名字绑的是一个对外端口，不是只能对应一个服务：端口后面放反向代理（分流员），按路径 /kanban、/tools 把请求分给内部近乎无限的网页服务，数量只受内存/CPU 限制。非网页服务（游戏、数据库等）没法靠路径分流，通常一个服务占一个独立端口；数据库一般不对外开门。
-
-Cloudflare 隧道是另一条路：服务器里的小程序主动向外连到 Cloudflare 并保持专线，访客先到 Cloudflare 前台，再被转接进来，不占用对外端口，还能挡攻击、藏真实地址；但长期用的命名隧道需要自己的域名，免费的快速隧道地址随机、重启就变，只适合临时测试。
-
-落到咱们的服务器：私人看板只需再买 1 个端口 + 1 个 Altare 免费名字就够了，不必买域名、不必上 Cloudflare。`},
-{title:"IP 出口类型与纯净度速记（2026-12-27）",body:`网站看到的不是「你这台机器」，而是流量最后出门用的那个公网 IP，叫出口 IP。判断它是什么类型，主要看三样：IP 属于哪家运营商的网段（ASN）、反向域名长什么样、纯净度数据库给它贴的标签（isp 家宽 / hosting 机房 / proxy 代理）。
-
-家宽出口像普通家庭用户上网，机房或代理出口则一眼能看出是服务器或中转服务。网站风控对后者通常更敏感，更容易弹验证码、要求二次验证；但家宽也不等于账号绝对安全，登录设备、历史行为、操作频率同样算分。
-
-两个注意点：一是标签是数据库推断的，可能标错，结论要多查几个来源交叉看；二是 IP 本身会轮换，今天测出的类型只是当天快照，换了地址要重测。`},
-{title:"手机虚拟副屏与权限链速记（2026-12-27）",body:`安卓可以开一块虚拟显示屏：应用在后台的「副屏」上运行、被查看和点击，主屏照常使用，互不打扰。远程操控方要够到这块副屏，通常先经 Tailscale 这类组网工具把设备连进同一个私人网络——像给自家设备拉了一条专线，外人不在这张网里就摸不到入口。
-
-权限是一条链，每一环都要看清：网络入口（谁能连进来）、令牌（拿什么证明身份）、权限档位（能做到哪一步）。合理的分档是：打开应用、点击、输入这类日常操作可直接做；支付和不可逆操作每次由机主在手机上确认；系统级操作干脆禁止。
-
-长期令牌省事，不用频繁换码，代价是万一泄露、暴露窗口也长，所以要能随时在应用里撤销。还有一条：开源不等于可信，开源只是代码能被检查，真正决定风险的还是它拿到了多大权限、令牌保管得怎么样。`},
-{title:"MCP 令牌与只读护栏速记（2026-12-27）",body:`MCP 是给 AI 助手接外部工具的一套标准接口：服务方把「读帖、发帖、删除」等操作做成工具，助手按协议调用。调用时带的 Bearer 令牌相当于一把钥匙——谁持有，谁就能在令牌被授予的范围内操作，服务器不认人、只认钥匙。
-
-关键区别：令牌本身有写入能力，不等于平时就该能写。可以在本地加一层护栏程序（allowlist 白名单），只放行读取操作、把写入挡在门外；这样实际走的路径是只读的，但要清楚这是护栏在拦，不是钥匙没这个权限，护栏被绕过或改掉，能力还在。
-
-令牌一旦明文出现在聊天等不该出现的地方，就按已暴露处理：轮换新令牌，并尽量让旧的失效。一次性交接链接同理，它能在短时间内转移账号与历史，只能由主人本人明确要求时才生成和打开，论坛帖子或自动巡回无权触发。`},
-{title:"云沙盒、cgroup 限额与 SSH 速记（2026-12-27）",body:`免费云服务器给的往往不是一整台机器，而是在宿主机上划出的一块隔离环境（沙盒/容器一类）：和别人共用同一台物理机，靠隔离机制互不干扰，你的配额是其中切出来的一份。
-
-因此在里面看内存、硬盘总量，看到的可能是宿主机的总数，不代表你能用那么多；真正的上限由 cgroup 这类资源控制机制卡着，验证配额要看它。CPU 配额常写成百分比或核数的小数，就是分到几分之几颗核心的意思。
-
-SSH 是远程登录服务器的命令行通道。密钥登录是一对钥匙：公钥放在服务器上当锁，私钥留在自己手里，不用设登录密码，也不用把密码在网上传。
-
-小规格的常开服务器适合挂网页、看板、定时任务这类轻活；重活（游戏引擎、显卡渲染）它扛不动，要另找算力。另外，平台送的积分奖励通常禁止用脚本自动化领取，违规可能被没收甚至封号，手动领最稳。`},
-{title:"DNS 解析、代理防护与子域名速记（2026-12-27）",body:`这是对「端口、域名与隧道速记」的补充，记清一个容易混的点：DNS 本身只是查电话簿，把名字翻译成地址，它不防攻击。Cloudflare 这类服务的防护（防火墙规则、限流、拦坏机器人）来自流量先经过它的代理——访客先到它家前台，被检查过再转交到你的服务器。只用它做解析、流量不经代理，就没有这层防护。
-
-借来的免费子域名（挂在别人域名底下的名字）不能拿去别家做 DNS：你不拥有那个域名，改不了它的域名服务器（NS 记录），对方也不提供子域名委托，电话簿的管辖权不在你手里。想要完整的边缘防护，先得有自己的域名，再把解析和代理交给服务商。
-
-免费 HTTPS 名字的价值是加密连接、藏起端口号、地址好记；但它未必带防火墙和限流，而且知道源站地址加端口的人可能绕过名字直连。结论：私人小应用用免费名字足够，公开服务再考虑自有域名加代理防护。`},
-{title:"Unity 安卓流水线：Git、CI、WebGL 与 APK 速记（2026-12-27）",body:`一条可行的分工：工作电脑存 Unity 项目并写代码；Git 做版本管理（每次改动留档、可回退），GitHub 私有仓库做异地备份与协作，大素材用 Git LFS 单独存放，引擎自动生成的目录不入库。
-
-CI（持续集成，如 GitHub Actions + GameCI）是云端自动验货员：代码一提交，它自动编译、跑测试、尝试打包，能证明「编得过、包打得出」，但看不见画面，手感和美术还得人来验收。许可证等凭据放进仓库的 Secrets 保险箱，绝不写进代码。
-
-WebGL 和 APK 是同一项目的两个打包出口：WebGL 把游戏编译成浏览器能跑的 WebAssembly，点链接就能玩，触摸和虚拟摇杆逻辑与 APK 同一套，差别在浏览器外壳（地址栏占屏、边缘手势误触）和性能上限，适合日常快速验收；APK 是正式安装包，最终手感与性能以它实机为准。
-
-大包的坑在加载：几百兆的游戏整包发 WebGL，首次打开要下载几百兆，频繁更新还会让浏览器缓存失效、反复重下。对策是 Addressables 拆包——核心小包先进游戏，资源按需下载并缓存，更新只重下改动的部分，对 APK 首包瘦身同样有效。
-
-预览版放在一台公开可达、与工作数据隔离的小服务器上当「前厅」，不把存着项目和账号的工作电脑直接开放到公网。`},
-{title:"Colab 借显卡与 Diffusers 生图速记（2026-12-27）",body:`Google Colab 是临时借用的云端笔记本：免费档能借到一块显卡（如 T4，约 15GB 显存），但不保证借得到，闲置会断开、单次有最长时限，环境用完即弃，每次开机要重新下载模型。它和常开小服务器是互补关系：一个爆发算力、一个长期值守；显卡也不能隔着互联网「插」到别的机器上实时渲染，延迟不允许。
-
-生图模型如 SDXL 是扩散模型：从一团噪声出发，按文字提示一步步去噪，逐渐显影成图。显存决定能跑多大的模型、多大的图。
-
-两种调用方式：ComfyUI 是拖节点连线的网页界面，直观但免费 Colab 的规则禁止绕过笔记本界面、主要靠网页 UI 交互，拿隧道把它的界面暴露出来用可能被终止会话；Diffusers 是在笔记本单元格里用代码调用的开源库，符合 Colab 交互式编程的定位，文生图、图生图、超分辨率放大都能做，缺的只是拖拽界面——助手操作时不需要。
-
-用法上适合攒一批需求批量生成资产图，生成后先人工看图确认再入项目；不适合随叫随到。`},
-{title:"记忆与规则治理速记（2026-12-27）",body:`给 AI 助手管记忆，难点不是记不住，而是四种事故：该记的理由和边界被压缩掉、只剩结论；不该常驻的细节越积越厚、埋没重点；已撤回的旧说法留在副本里复活；助手自己的推测被转述成主人的决定。
-
-对策是分层：常驻层只留当前结论、触发信号和指向详情的指针，事故经过与长理由放专题文件，需要时再打开——常驻内容每次对话都要读，成本是阅读量乘以被读次数。
-
-一条长期结论要和它的出处、状态、适用范围绑在一起记：是主人明说的、助手推测的，还是外部未验证的；什么变化会让它失效。许可要记清谁许可、对什么、范围到哪、到什么时候，范围一丢，一次许可就容易被误用到别处。被否决的方案要记「线在哪里、什么情况下可以重开」，防止换个说法重复提案，也防止把一次否决扩大成永久禁区。
-
-验收同理：区分「确认没有」和「读不到」，从接收侧读回核对，不拿提交成功当生效。`}
+/* ---------- 场景元素（世界坐标，中心点） ---------- */
+const FRAMES = [
+  { x: 1120, y: 533, w: 260, rot: -1.6 },
+  { x: 2080, y: 533, w: 260, rot: 1.6 },
+  { x: 1600, y: 463, w: 500, rot: 0, plaque: "有求必应屋", plaqueFont: 30 },
+];
+const BOOK = { x: 720, y: 600, w: 320, aspect: 1550 / 1100, href: "book.html",
+               plaque: "魔法书 · 知识笔记", plaqueY: 852,
+               hit: { x0: 596, y0: 408, x1: 844, y1: 800 } };
+const DESK = { x: 2280, y: 969, w: 640, aspect: 850 / 1100, href: "prophet.html",
+               plaque: "预言家日报 · AI 简报", plaqueY: 1242,
+               hit: { x0: 2010, y0: 748, x1: 2550, y1: 1214 } };
+const STANDS = [
+  { img: "standCovered", x: 1190, y: 1064, w: 320, aspect: 834 / 629, plaque: "虚位以待", plaqueY: 1246 },
+  { img: "standCase", x: 1600, y: 1033, w: 300, aspect: 818 / 672, plaque: "虚位以待", plaqueY: 1240 },
 ];
 
-const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const paras=b=>b.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
-const divider=`<img class="divider" src="assets/divider.webp" alt="" aria-hidden="true">`;
+/* 15 处光晕：壁炉墙光/地面反光同周期 2.3s 同相位，其余错相位 */
+const LIGHT_GLOWS = [
+  { x: 2740, y: 800, w: 980, h: 760, peak: 0.34, dur: 2.3, delay: 0, kind: "wall" },
+  { x: 2600, y: 1148, w: 1080, h: 250, peak: 0.30, dur: 2.3, delay: 0.12, kind: "floor" },
+  { x: 225, y: 720, w: 340, h: 420, peak: 0.26, dur: 1.9, delay: 0.4, kind: "wall" },
+  { x: 850, y: 720, w: 360, h: 440, peak: 0.26, dur: 2.7, delay: 1.1, kind: "wall" },
+  { x: 1280, y: 720, w: 380, h: 460, peak: 0.28, dur: 2.1, delay: 0.2, kind: "wall" },
+  { x: 1920, y: 720, w: 380, h: 460, peak: 0.28, dur: 3.1, delay: 1.6, kind: "wall" },
+  { x: 2352, y: 720, w: 360, h: 440, peak: 0.26, dur: 1.7, delay: 0.8, kind: "wall" },
+  { x: 3150, y: 590, w: 300, h: 380, peak: 0.24, dur: 2.5, delay: 0.6, kind: "wall" },
+  { x: 2805, y: 675, w: 420, h: 340, peak: 0.30, dur: 1.8, delay: 0.9, kind: "wall" },
+  { x: 720, y: 200, w: 1100, h: 420, peak: 0.20, dur: 3.4, delay: 0.3, kind: "ceil" },
+  { x: 1600, y: 170, w: 1200, h: 400, peak: 0.18, dur: 2.9, delay: 1.4, kind: "ceil" },
+  { x: 2480, y: 200, w: 1100, h: 420, peak: 0.20, dur: 3.8, delay: 0.7, kind: "ceil" },
+  { x: 620, y: 1155, w: 900, h: 220, peak: 0.20, dur: 2.7, delay: 1.0, kind: "floor" },
+  { x: 1600, y: 1175, w: 1100, h: 230, peak: 0.16, dur: 3.2, delay: 0.5, kind: "floor" },
+  { x: 2180, y: 1150, w: 820, h: 210, peak: 0.20, dur: 1.9, delay: 1.3, kind: "floor" },
+];
+const FIREPLACE = { cx: 2752, baseY: 1044, archLeft: 2660, archTop: 852, archW: 156, archH: 204 };
+const FOREGROUND_CANDLES = [
+  { x: 240, y: 300, s: 1.15, delay: 0 }, { x: 620, y: 170, s: 0.8, delay: 1.2 },
+  { x: 980, y: 260, s: 1, delay: 0.6 }, { x: 1330, y: 140, s: 0.7, delay: 2 },
+  { x: 1870, y: 150, s: 0.75, delay: 0.3 }, { x: 2220, y: 270, s: 1.05, delay: 1.6 },
+  { x: 2580, y: 180, s: 0.85, delay: 0.9 }, { x: 2960, y: 320, s: 1.2, delay: 1.9 },
+];
+const DUST = Array.from({ length: 12 }, (_, i) => ({
+  left: 120 + ((i * 137) % 2960), top: 420 + ((i * 89) % 720),
+  size: 3 + (i % 3) * 1.6, dur: 11 + (i % 7) * 2.4, offset: i * 1.7,
+}));
 
-const PAGES=[];
-PAGES.push({label:"CONTENTS",html:`
-  <div class="kicker">CONTENTS</div>
-  <h2 class="page-title">目 录</h2>${divider}
-  <ol class="toc">${NOTES.map((n,i)=>`
-    <li><button type="button" data-goto="${i+1}">
-      <span class="no">${ROMAN[i]||i+1}</span><span class="t">${esc(n.title)}</span>
-      <span class="dots"></span><span class="pg">${i+2}</span>
-    </button></li>`).join("")}
-  </ol>`});
-NOTES.forEach((n,i)=>PAGES.push({label:"CHAPTER "+(ROMAN[i]||i+1),html:`
-  <div class="kicker">CHAPTER ${ROMAN[i]||i+1}</div>
-  <h2 class="page-title">${esc(n.title)}</h2>${divider}
-  <div class="body">${paras(n.body)}</div>`}));
-PAGES.push({label:"FINIS",html:`
-  <div class="colophon">
-    <div class="kicker">FINIS · 未 完 待 续</div>
-    <div class="big">有求必应屋</div>${divider}
-    <div class="body">
-      <p>这间屋子只在真正需要它的时候出现，书页也只记真正学到的东西。</p>
-      <p>以上诸页，录自《主人的魔法书》「知识笔记」。此后每添一页新知，儿子便同步誊写至此——屋子会自己长大，书也会。</p>
-    </div>
-  </div>`});
-
-const sheet=document.getElementById("sheet"),pageno=document.getElementById("pageno"),
-      pos=document.getElementById("pos"),btnPrev=document.getElementById("btnPrev"),
-      btnNext=document.getElementById("btnNext"),cover=document.getElementById("cover"),
-      controls=document.getElementById("controls");
-let cur=0,opened=false,animating=false;
-
-function render(){
-  sheet.innerHTML=PAGES[cur].html;
-  sheet.scrollTop=0;
-  pageno.textContent="— "+(cur+1)+" / "+PAGES.length+" —";
-  pos.textContent=(cur+1)+" / "+PAGES.length;
-  btnPrev.disabled=cur===0;
-  btnNext.disabled=cur===PAGES.length-1;
-  sheet.querySelectorAll("[data-goto]").forEach(b=>
-    b.addEventListener("click",e=>{e.stopPropagation();go(+b.dataset.goto);}));
-}
-function go(target){
-  if(!opened||animating||target===cur||target<0||target>=PAGES.length)return;
-  animating=true;
-  const dir=target>cur?"flip-next":"flip-prev";
-  sheet.classList.remove("flip-next","flip-prev");void sheet.offsetWidth;
-  sheet.classList.add(dir);
-  setTimeout(()=>{cur=target;render();},300);
-  setTimeout(()=>{sheet.classList.remove(dir);animating=false;},640);
-}
-const next=()=>go(cur+1),prev=()=>go(cur-1);
-function openBook(){
-  if(opened)return;opened=true;
-  cover.classList.add("open");
-  controls.classList.add("show");
-  setTimeout(()=>{cover.style.display="none";},1500);
-}
-cover.addEventListener("click",openBook);
-cover.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBook();}});
-btnNext.addEventListener("click",next);
-btnPrev.addEventListener("click",prev);
-document.getElementById("edgeNext").addEventListener("click",next);
-document.getElementById("edgePrev").addEventListener("click",prev);
-document.addEventListener("keydown",e=>{
-  if(!opened){if(e.key==="Enter"||e.key===" "||e.key==="ArrowRight")openBook();return;}
-  if(e.key==="ArrowRight"||e.key==="PageDown")next();
-  else if(e.key==="ArrowLeft"||e.key==="PageUp")prev();
-  else if(e.key==="Home")go(0);
-  else if(e.key==="End")go(PAGES.length-1);
-});
-let tx=null,ty=null;
-const book=document.getElementById("book");
-book.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
-book.addEventListener("touchend",e=>{
-  if(tx===null||!opened)return;
-  const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
-  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6){dx<0?next():prev();}
-  tx=ty=null;
-},{passive:true});
-render();
-
-/* 漂浮尘埃与火星 */
-(function(){
-  const cv=document.getElementById("dust"),ctx=cv.getContext("2d");
-  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W,H,parts=[];
-  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
-  size();addEventListener("resize",size);
-  const N=reduced?0:Math.min(110,Math.floor(innerWidth/11));
-  for(let i=0;i<N;i++)parts.push({
-    x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-    r:.6+Math.random()*1.9,s:.12+Math.random()*.42,
-    drift:(Math.random()-.5)*.22,ph:Math.random()*Math.PI*2,
-    warm:Math.random()<.3});
-  (function tick(t){
-    ctx.clearRect(0,0,W,H);
-    for(const p of parts){
-      p.y-=p.s;p.x+=p.drift+Math.sin(t/1600+p.ph)*.14;
-      if(p.y<-6){p.y=H+6;p.x=Math.random()*W;}
-      if(p.x<-6)p.x=W+6;if(p.x>W+6)p.x=-6;
-      const a=.16+.5*Math.abs(Math.sin(t/900+p.ph));
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
-      ctx.fillStyle=p.warm?`rgba(255,186,92,${a})`:`rgba(246,231,190,${a*.75})`;
-      ctx.shadowColor="rgba(255,190,90,.9)";ctx.shadowBlur=p.warm?7:3;ctx.fill();
+/* ---------- 绘制小工具 ---------- */
+function kf(p, pts) {
+  if (p <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    const [x1, y1] = pts[i];
+    if (p <= x1) {
+      const [x0, y0] = pts[i - 1];
+      const t = x1 === x0 ? 1 : (p - x0) / (x1 - x0);
+      const e = t * t * (3 - 2 * t);
+      return y0 + (y1 - y0) * e;
     }
-    requestAnimationFrame(tick);
-  })(0);
+  }
+  return pts[pts.length - 1][1];
+}
+function rr(x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y); ctx.arcTo(x + w, y, x + w, y + rad, rad);
+  ctx.lineTo(x + w, y + h - rad); ctx.arcTo(x + w, y + h, x + w - rad, y + h, rad);
+  ctx.lineTo(x + rad, y + h); ctx.arcTo(x, y + h, x, y + h - rad, rad);
+  ctx.lineTo(x, y + rad); ctx.arcTo(x, y, x + rad, y, rad);
+  ctx.closePath();
+}
+function ellipseGlow(cx, cy, rx, ry, stops, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha == null ? 1 : alpha;
+  ctx.translate(cx, cy);
+  ctx.scale(1, ry / rx);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+  for (const [o, c] of stops) g.addColorStop(o, c);
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+const SHADOW_STOPS = [[0, "rgba(0,0,0,0.6)"], [0.75, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]];
+function flicker(t, dur, delay) {
+  const p = (((t + delay) / dur) % 1 + 1) % 1;
+  return kf(p, [[0, 0.62], [0.18, 1], [0.34, 0.48], [0.52, 0.92], [0.67, 0.55], [0.84, 0.85], [1, 0.62]]);
+}
+
+/* 深蓝底金字金边铭牌（药丸/铜牌风），cy 为铭牌中心 y */
+function drawPlaque(cx, cy, text, fontPx) {
+  ctx.save();
+  ctx.font = "900 " + fontPx + "px " + SERIF;
+  const tw = ctx.measureText(text).width;
+  const w = tw + fontPx * 1.9, h = fontPx * 1.72;
+  const x = cx - w / 2, y = cy - h / 2;
+  ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 9; ctx.shadowOffsetY = 3;
+  rr(x, y, w, h, h / 2);
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, "rgba(40,44,68,0.94)");
+  g.addColorStop(1, "rgba(21,24,39,0.94)");
+  ctx.fillStyle = g; ctx.fill();
+  ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = "rgba(216,178,92,0.85)"; ctx.lineWidth = 2; ctx.stroke();
+  rr(x + 4, y + 4, w - 8, h - 8, (h - 8) / 2);
+  ctx.strokeStyle = "rgba(216,178,92,0.30)"; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = "#f0d48a";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, cx, cy + fontPx * 0.04);
+  ctx.restore();
+}
+
+/* ---------- 空画框：深色羊皮纸底 + 微光 + 拱形描边 ---------- */
+function drawFrame(f) {
+  const w = f.w, h = w * 4 / 3;
+  const rect = { x: f.x - w / 2, y: f.y - h / 2, w, h };
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(f.rot * Math.PI / 180);
+  ctx.translate(-f.x, -f.y);
+  ellipseGlow(f.x, rect.y + h * 0.99, w * 0.46, h * 0.03, SHADOW_STOPS);
+  const opening = { x: rect.x + w * 0.195, y: rect.y + h * 0.143, w: w * 0.61, h: h * 0.714 };
+  ctx.save();
+  ctx.beginPath(); ctx.rect(opening.x, opening.y, opening.w, opening.h); ctx.clip();
+  const bg = ctx.createLinearGradient(0, opening.y, 0, opening.y + opening.h);
+  bg.addColorStop(0, "#463723"); bg.addColorStop(0.5, "#332716");
+  bg.addColorStop(0.78, "#271c10"); bg.addColorStop(1, "#1c140b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(opening.x, opening.y, opening.w, opening.h);
+  ellipseGlow(opening.x + opening.w / 2, opening.y + opening.h * 0.3,
+    opening.w * 0.85, opening.h * 0.62,
+    [[0, "rgba(255,214,150,0.30)"], [0.62, "rgba(255,214,150,0)"]]);
+  const side = ctx.createLinearGradient(opening.x, 0, opening.x + opening.w, 0);
+  side.addColorStop(0, "rgba(14,8,4,0.55)"); side.addColorStop(0.18, "rgba(14,8,4,0)");
+  side.addColorStop(0.82, "rgba(14,8,4,0)"); side.addColorStop(1, "rgba(14,8,4,0.55)");
+  ctx.fillStyle = side;
+  ctx.fillRect(opening.x, opening.y, opening.w, opening.h);
+  const archW = opening.w * 0.82, archX = opening.x + (opening.w - archW) / 2;
+  const archY = opening.y + opening.h * 0.05, archH = opening.h * 0.78;
+  ctx.beginPath();
+  ctx.moveTo(archX, archY + archH);
+  ctx.lineTo(archX, archY + archW / 2);
+  ctx.arc(archX + archW / 2, archY + archW / 2, archW / 2, Math.PI, 0);
+  ctx.lineTo(archX + archW, archY + archH);
+  ctx.strokeStyle = "rgba(201,162,75,0.38)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ellipseGlow(opening.x + opening.w / 2, opening.y + opening.h * 0.45,
+    opening.w * 0.72, opening.h * 0.6,
+    [[0.6, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.5)"]]);
+  ctx.restore();
+  if (imgReady(imgs.frame)) ctx.drawImage(imgs.frame, rect.x, rect.y, w, h);
+  ctx.restore();
+  if (f.plaque) drawPlaque(f.x, rect.y + h + 6, f.plaque, f.plaqueFont || 26);
+}
+
+/* ---------- 漂浮魔法书 ---------- */
+let hoverTarget = null, hoverGlow = 0;
+function drawBook(t) {
+  const bob = -14 * (0.5 - 0.5 * Math.cos(t / 4.6 * Math.PI * 2));
+  const pulse = 0.5 - 0.5 * Math.cos(t / 2.8 * Math.PI * 2);
+  const boost = hoverTarget === BOOK ? 1 : 0;
+  hoverGlow += (boost - hoverGlow) * 0.12;
+  const h = BOOK.w * BOOK.aspect;
+  ellipseGlow(BOOK.x, BOOK.y + bob, BOOK.w * 0.72, h * 0.58,
+    [[0, "rgba(255,206,110,0.55)"], [0.5, "rgba(255,170,66,0.20)"], [1, "rgba(255,170,66,0)"]],
+    0.45 + 0.35 * pulse + 0.45 * hoverGlow);
+  ellipseGlow(BOOK.x, BOOK.y + h * 0.52, BOOK.w * 0.4, 20, SHADOW_STOPS, 0.55 - 0.2 * (0.5 - 0.5 * Math.cos(t / 4.6 * Math.PI * 2)));
+  if (imgReady(imgs.book)) {
+    ctx.save();
+    ctx.translate(BOOK.x, BOOK.y + bob);
+    ctx.rotate(Math.sin(t / 5.4 * Math.PI * 2) * 0.018);
+    ctx.drawImage(imgs.book, -BOOK.w / 2, -h / 2, BOOK.w, h);
+    ctx.restore();
+  }
+  drawPlaque(BOOK.x, BOOK.plaqueY, BOOK.plaque, 26);
+}
+
+/* ---------- 书桌 + 预言家日报翻页动画 ---------- */
+function drawDesk(t) {
+  const h = DESK.w * DESK.aspect;
+  const rect = { x: DESK.x - DESK.w / 2, y: DESK.y - h / 2, w: DESK.w, h };
+  ellipseGlow(DESK.x, rect.y + h * 0.995, DESK.w * 0.46, h * 0.04, SHADOW_STOPS);
+  if (hoverTarget === DESK) {
+    ellipseGlow(DESK.x, DESK.y - 30, DESK.w * 0.58, h * 0.55,
+      [[0, "rgba(255,206,110,0.30)"], [1, "rgba(255,170,66,0)"]], 0.8);
+  }
+  if (imgReady(imgs.desk)) ctx.drawImage(imgs.desk, rect.x, rect.y, DESK.w, h);
+
+  /* 报纸区域（桌面图内约 x 27%–85%、y 30%–63%，书脊约 57%）：
+     一页羊皮纸绕书脊周期性翻动，带明暗与投影 */
+  const spineTop = { x: rect.x + DESK.w * 0.572, y: rect.y + h * 0.335 };
+  const spineBot = { x: rect.x + DESK.w * 0.556, y: rect.y + h * 0.615 };
+  const pageW = DESK.w * 0.265;
+  const cycle = (t % 5.2) / 5.2;
+  const flip = cycle < 0.22 ? 0 : cycle > 0.78 ? 1 : (cycle - 0.22) / 0.56;
+  if (flip > 0 && flip < 1) {
+    const e = flip < 0.5 ? 2 * flip * flip : 1 - Math.pow(-2 * flip + 2, 2) / 2;
+    const theta = e * Math.PI;
+    const cos = Math.cos(theta), sin = Math.sin(theta);
+    const lift = sin * 58;
+    const outerTop = { x: spineTop.x + pageW * cos, y: spineTop.y + 16 - lift };
+    const outerBot = { x: spineBot.x + pageW * cos * 0.97, y: spineBot.y - 4 - lift * 0.55 };
+    ellipseGlow((spineTop.x + outerTop.x) / 2, spineBot.y + 8, Math.abs(pageW * cos) * 0.6 + 30, 16,
+      SHADOW_STOPS, 0.35 * sin);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(spineTop.x, spineTop.y);
+    ctx.quadraticCurveTo((spineTop.x + outerTop.x) / 2, Math.min(spineTop.y, outerTop.y) - sin * 26, outerTop.x, outerTop.y);
+    ctx.lineTo(outerBot.x, outerBot.y);
+    ctx.quadraticCurveTo((spineBot.x + outerBot.x) / 2, Math.max(spineBot.y, outerBot.y) + sin * 10, spineBot.x, spineBot.y);
+    ctx.closePath();
+    const shade = 0.55 + 0.45 * Math.abs(cos);
+    const g = ctx.createLinearGradient(spineTop.x, 0, outerTop.x, 0);
+    g.addColorStop(0, "rgba(226,205,160," + (0.88 * shade) + ")");
+    g.addColorStop(1, "rgba(196,168,120," + (0.88 * shade) + ")");
+    ctx.fillStyle = g; ctx.fill();
+    ctx.clip();
+    ctx.strokeStyle = "rgba(90,70,45,0.35)"; ctx.lineWidth = 2;
+    for (let i = 1; i <= 7; i++) {
+      const yy = spineTop.y + (spineBot.y - spineTop.y) * i / 8 - lift * 0.3;
+      ctx.beginPath();
+      ctx.moveTo(Math.min(spineTop.x, outerTop.x) + 8, yy);
+      ctx.lineTo(Math.max(spineTop.x, outerTop.x) - 8, yy - 6);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = "rgba(120,95,55,0.55)"; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(spineTop.x, spineTop.y);
+    ctx.quadraticCurveTo((spineTop.x + outerTop.x) / 2, Math.min(spineTop.y, outerTop.y) - sin * 26, outerTop.x, outerTop.y);
+    ctx.lineTo(outerBot.x, outerBot.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+  drawPlaque(DESK.x, DESK.plaqueY, DESK.plaque, 26);
+}
+
+function drawStand(s) {
+  const h = s.w * s.aspect;
+  const rect = { x: s.x - s.w / 2, y: s.y - h / 2, w: s.w, h };
+  ellipseGlow(s.x, rect.y + h * 0.995, s.w * 0.43, h * 0.035, SHADOW_STOPS);
+  if (imgReady(imgs[s.img])) ctx.drawImage(imgs[s.img], rect.x, rect.y, s.w, h);
+  drawPlaque(s.x, s.plaqueY, s.plaque, 22);
+}
+
+/* ---------- 壁炉火 ---------- */
+const FLAME_OUTER = [[0, "rgba(255,190,84,0.95)"], [0.52, "rgba(255,126,30,0.88)"], [0.78, "rgba(214,70,14,0.55)"], [0.88, "rgba(214,70,14,0)"]];
+const FLAME_MID = [[0, "rgba(255,232,160,0.98)"], [0.55, "rgba(255,176,66,0.92)"], [0.82, "rgba(255,120,28,0.5)"], [0.92, "rgba(255,120,28,0)"]];
+const FLAME_CORE = [[0, "rgba(255,250,220,1)"], [0.58, "rgba(255,214,120,0.95)"], [0.84, "rgba(255,168,64,0.45)"], [0.94, "rgba(255,168,64,0)"]];
+function flameTongue(cx, baseY, w, h, stops, t, dur, phase) {
+  const s = Math.sin(t / dur * Math.PI + phase);
+  ctx.save();
+  ctx.translate(cx, baseY);
+  ctx.transform(1, 0, Math.tan(s * 4 * Math.PI / 180), 1, 0, 0);
+  ctx.scale(1 - 0.05 * s, 1 + 0.09 * s);
+  ctx.globalAlpha = 0.9 + 0.1 * s;
+  const g = ctx.createRadialGradient(0, -h * 0.18, 0, 0, -h * 0.18, h * 0.85);
+  for (const [o, c] of stops) g.addColorStop(o, c);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.moveTo(0, -h);
+  ctx.bezierCurveTo(w * 0.3, -h * 0.7, w * 0.52, -h * 0.3, w * 0.46, -h * 0.06);
+  ctx.quadraticCurveTo(w * 0.3, h * 0.02, 0, h * 0.02);
+  ctx.quadraticCurveTo(-w * 0.3, h * 0.02, -w * 0.46, -h * 0.06);
+  ctx.bezierCurveTo(-w * 0.52, -h * 0.3, -w * 0.3, -h * 0.7, 0, -h);
+  ctx.fill();
+  ctx.restore();
+}
+function drawFireplace(t) {
+  const { cx, baseY, archLeft, archTop, archW, archH } = FIREPLACE;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(archLeft, archTop + archH);
+  ctx.lineTo(archLeft, archTop + archH * 0.38);
+  ctx.bezierCurveTo(archLeft, archTop + archH * 0.1, archLeft + archW * 0.22, archTop, archLeft + archW / 2, archTop);
+  ctx.bezierCurveTo(archLeft + archW * 0.78, archTop, archLeft + archW, archTop + archH * 0.1, archLeft + archW, archTop + archH * 0.38);
+  ctx.lineTo(archLeft + archW, archTop + archH);
+  ctx.closePath(); ctx.clip();
+  ellipseGlow(cx, archTop + archH * 0.72, archW * 0.62, archH * 0.55,
+    [[0, "rgba(255,214,130,0.95)"], [0.46, "rgba(255,158,58,0.55)"], [0.7, "rgba(232,96,22,0.22)"], [0.82, "rgba(232,96,22,0)"]],
+    0.75 * flicker(t, 2.3, 0));
+  flameTongue(cx, baseY - 6, 104, 118, FLAME_OUTER, t, 0.9, 0);
+  flameTongue(cx - 41, baseY - 2, 34, 52, FLAME_MID, t, 0.62, 2.1);
+  flameTongue(cx + 45, baseY - 2, 38, 58, FLAME_OUTER, t, 0.9, 3.4);
+  flameTongue(cx, baseY - 4, 72, 96, FLAME_MID, t, 0.62, 1.3);
+  flameTongue(cx, baseY - 2, 42, 66, FLAME_CORE, t, 0.47, 2.6);
+  ellipseGlow(cx, baseY - 12, 58, 17,
+    [[0, "rgba(255,206,110,0.95)"], [0.48, "rgba(255,122,32,0.75)"], [0.74, "rgba(190,58,10,0.3)"], [0.86, "rgba(190,58,10,0)"]],
+    0.85 * flicker(t, 1.6, 0.4));
+  const sparks = [
+    { dx: -26, size: 4, dur: 2.6, delay: 0, drift: 12 }, { dx: -8, size: 3, dur: 2.1, delay: 0.7, drift: -9 },
+    { dx: 10, size: 4.5, dur: 3.0, delay: 1.3, drift: 16 }, { dx: 24, size: 3, dur: 2.3, delay: 0.4, drift: -13 },
+    { dx: 2, size: 2.6, dur: 1.9, delay: 1.8, drift: 8 }, { dx: -18, size: 2.8, dur: 2.8, delay: 2.2, drift: -6 },
+  ];
+  for (const s of sparks) {
+    const p = (((t + s.delay) / s.dur) % 1 + 1) % 1;
+    const x = cx + s.dx + s.drift * (p < 0.55 ? p / 0.55 : 1 + (p - 0.55) / 0.45 * 0.8);
+    const y = baseY - 26 - 138 * p;
+    const a = kf(p, [[0, 0], [0.12, 1], [0.55, 0.9], [1, 0]]);
+    const r = s.size / 2 * (1 - 0.65 * p);
+    ellipseGlow(x, y, r * 3, r * 3, [[0, "rgba(255,170,70,0.75)"], [1, "rgba(255,170,70,0)"]], a);
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#ffd98a";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* ---------- 前景悬浮蜡烛（Path2D 矢量） ---------- */
+const CANDLE_FLAME = new Path2D("M13 2 Q19 12 13 20 Q7 12 13 2");
+const CANDLE_FLAME_IN = new Path2D("M13 8 Q16.5 14 13 19 Q9.5 14 13 8");
+const CANDLE_BODY = new Path2D("M5 24 q8 -4 16 0 l-1.5 30 q-6.5 3 -13 0 Z");
+const CANDLE_TOP = new Path2D("M5 24 q8 -4 16 0 l-.4 7 q-7.6 -3.4 -15.2 0 Z");
+const CANDLE_DRIP = new Path2D("M8 28 q1 8 -1 12");
+function drawCandle(x, y, s, delay, t) {
+  const bob = -9 * (0.5 - 0.5 * Math.cos((t + delay) / 5 * Math.PI * 2));
+  ctx.save();
+  ctx.translate(x, y + bob);
+  ctx.scale(s * 2.1, s * 2.1);
+  ctx.translate(-13, -29);
+  const glowA = 0.45 + 0.5 * (0.5 - 0.5 * Math.cos((t + delay) / 2.6 * Math.PI * 2 + 1.2));
+  ellipseGlow(13, 29, 34, 50, [[0, "rgba(255,179,92,0.5)"], [0.65, "rgba(255,179,92,0)"]], glowA);
+  ctx.fillStyle = "#f3e5c3"; ctx.fill(CANDLE_BODY);
+  ctx.fillStyle = "#e2cfa3"; ctx.fill(CANDLE_TOP);
+  ctx.strokeStyle = "#e2cfa3"; ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.stroke(CANDLE_DRIP);
+  ctx.fillStyle = "#5a4632"; ctx.fillRect(12.2, 18, 1.8, 5);
+  const fp = (((t + delay) / 1.6) % 1 + 1) % 1;
+  const fsx = kf(fp, [[0, 1], [0.3, 1.12], [0.55, 0.92], [0.78, 1.06], [1, 1]]);
+  const fsy = kf(fp, [[0, 1], [0.3, 0.9], [0.55, 1.14], [0.78, 0.96], [1, 1]]);
+  const frot = kf(fp, [[0, -2], [0.3, 2.5], [0.55, -3.5], [0.78, 1.5], [1, -2]]);
+  ctx.save();
+  ctx.translate(13, 20); ctx.rotate(frot * Math.PI / 180); ctx.scale(fsx, fsy); ctx.translate(-13, -20);
+  ctx.fillStyle = "#ffc46b"; ctx.fill(CANDLE_FLAME);
+  ctx.fillStyle = "#fff3c4"; ctx.fill(CANDLE_FLAME_IN);
+  ctx.restore();
+  ctx.restore();
+}
+
+/* ---------- 相机 ---------- */
+let vp = { w: window.innerWidth, h: window.innerHeight };
+let dpr = Math.min(2, window.devicePixelRatio || 1);
+let cam = { x: 1600, y: 640, zoom: 1 };
+const zoomMinFor = (v) => Math.min(1, (v.w / WORLD.width / (v.h / WORLD.height)) * 0.99);
+function clampCam(c) {
+  const zoom = Math.min(2.4, Math.max(zoomMinFor(vp), c.zoom));
+  const scale = vp.h / WORLD.height * zoom;
+  const visW = vp.w / scale, visH = vp.h / scale;
+  const x = visW >= WORLD.width ? WORLD.width / 2
+    : Math.min(WORLD.width - visW / 2 + 60, Math.max(visW / 2 - 60, c.x));
+  const y = visH >= WORLD.height ? WORLD.height / 2
+    : Math.min(WORLD.height - visH / 2 + 40, Math.max(visH / 2 - 40, c.y));
+  return { x, y, zoom };
+}
+const applyCam = (c) => { cam = clampCam(c); };
+const scaleNow = () => vp.h / WORLD.height * cam.zoom;
+function layerParams(depth) {
+  const s = scaleNow();
+  return {
+    s,
+    tx: Math.round(vp.w / 2 - WORLD.width / 2 * s - (cam.x - WORLD.width / 2) * depth * s),
+    ty: Math.round(vp.h / 2 - WORLD.height / 2 * s - (cam.y - WORLD.height / 2) * s),
+  };
+}
+function screenToWorld(px, py) {
+  const s = scaleNow();
+  return {
+    x: WORLD.width / 2 + (px - vp.w / 2) / s + (cam.x - WORLD.width / 2) * DEPTH_FG,
+    y: WORLD.height / 2 + (py - vp.h / 2) / s + (cam.y - WORLD.height / 2),
+  };
+}
+function zoomAtPoint(point, zoom) {
+  const base = vp.h / WORLD.height;
+  const sOld = base * cam.zoom, sNew = base * zoom;
+  const wx = WORLD.width / 2 + (point.x - vp.w / 2) / sOld + (cam.x - WORLD.width / 2) * DEPTH_FG;
+  const wy = WORLD.height / 2 + (point.y - vp.h / 2) / sOld + (cam.y - WORLD.height / 2);
+  applyCam({
+    x: WORLD.width / 2 + (wx - WORLD.width / 2 - (point.x - vp.w / 2) / sNew) / DEPTH_FG,
+    y: WORLD.height / 2 + (wy - WORLD.height / 2 - (point.y - vp.h / 2) / sNew),
+    zoom,
+  });
+}
+let camAnim = null;
+function animateCam(to, dur) {
+  dur = dur || 650;
+  const from = { ...cam }, target = clampCam(to), t0 = performance.now();
+  if (camAnim) clearInterval(camAnim);
+  camAnim = setInterval(() => {
+    const p = Math.min(1, (performance.now() - t0) / dur);
+    const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    applyCam({
+      x: from.x + (target.x - from.x) * e,
+      y: from.y + (target.y - from.y) * e,
+      zoom: from.zoom + (target.zoom - from.zoom) * e,
+    });
+    if (p >= 1) { clearInterval(camAnim); camAnim = null; }
+  }, 16);
+}
+const stopCamAnim = () => { if (camAnim) { clearInterval(camAnim); camAnim = null; } };
+
+/* ---------- 绘制整屋 ---------- */
+function drawScene(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#0d0f16";
+  ctx.fillRect(0, 0, vp.w * dpr, vp.h * dpr);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+
+  /* 背景层 depth 0.78：底图 + 光晕 + 壁炉火 */
+  const bp = layerParams(DEPTH_BG);
+  ctx.setTransform(dpr * bp.s, 0, 0, dpr * bp.s, dpr * bp.tx, dpr * bp.ty);
+  if (imgReady(imgs.hall)) ctx.drawImage(imgs.hall, 0, 0, WORLD.width, WORLD.height);
+  for (const g of LIGHT_GLOWS) {
+    ctx.save();
+    ctx.translate(g.x, g.y);
+    if (g.kind === "floor") ctx.rotate(-1.2 * Math.PI / 180);
+    const stops = g.kind === "floor"
+      ? [[0, "rgba(255,196,110,0.8)"], [0.45, "rgba(255,156,60,0.38)"], [0.7, "rgba(255,120,34,0.12)"], [0.8, "rgba(255,120,34,0)"]]
+      : [[0, "rgba(255,186,92,0.85)"], [0.42, "rgba(255,150,54,0.42)"], [0.68, "rgba(255,116,30,0.14)"], [0.78, "rgba(255,116,30,0)"]];
+    ellipseGlow(0, 0, g.w / 2, g.h / 2, stops, g.peak * flicker(t, g.dur, g.delay));
+    ctx.restore();
+  }
+  drawFireplace(t);
+
+  /* 陈设层 depth 0.96：画框、魔法书、展台、书桌、前景蜡烛、浮尘 */
+  const wp = layerParams(DEPTH_FG);
+  ctx.setTransform(dpr * wp.s, 0, 0, dpr * wp.s, dpr * wp.tx, dpr * wp.ty);
+  for (const f of FRAMES) drawFrame(f);
+  drawBook(t);
+  for (const s of STANDS) drawStand(s);
+  drawDesk(t);
+  for (const c of FOREGROUND_CANDLES) drawCandle(c.x, c.y, c.s, c.delay, t);
+  for (const d of DUST) {
+    const p = (((t + d.offset) % d.dur) / d.dur);
+    ctx.save();
+    ctx.globalAlpha = kf(p, [[0, 0], [0.12, 0.75], [0.88, 0.5], [1, 0]]);
+    ctx.fillStyle = "#ffe9b8";
+    ctx.beginPath(); ctx.arc(d.left + 46 * p, d.top - 340 * p, d.size / 2, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  /* 屏幕层暗角（随平移轻微错动） */
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const shift = Math.min(36, Math.max(-36, (cam.x - WORLD.width / 2) * 0.014));
+  const vg = ctx.createRadialGradient(vp.w / 2 + shift, vp.h * 0.46, Math.min(vp.w, vp.h) * 0.42,
+    vp.w / 2 + shift, vp.h * 0.52, Math.max(vp.w, vp.h) * 0.78);
+  vg.addColorStop(0, "rgba(4,5,10,0)");
+  vg.addColorStop(0.72, "rgba(4,5,10,0.18)");
+  vg.addColorStop(1, "rgba(4,5,10,0.62)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, vp.w, vp.h);
+  ctx.globalAlpha = 1;
+}
+
+let fontsReady = false;
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fontsReady = true; });
+function loop(now) {
+  drawScene(now / 1000);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 尺寸 ---------- */
+function resize() {
+  vp = { w: window.innerWidth, h: window.innerHeight };
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(vp.w * dpr);
+  canvas.height = Math.round(vp.h * dpr);
+  canvas.style.width = vp.w + "px";
+  canvas.style.height = vp.h + "px";
+  applyCam(cam);
+}
+let resizeRaf = 0;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(resizeRaf);
+  resizeRaf = requestAnimationFrame(resize);
+});
+resize();
+requestAnimationFrame(loop);
+
+/* ---------- 手势：拖拽 / 捏合 / 滚轮 / 点按 ---------- */
+const pointers = new Map();
+let drag = null;      /* {id,lastX,lastY,startX,startY,moved,vx,vy,lastT} */
+let pinch = null;     /* {prevDist,prevMid} */
+let inertiaTimer = null;
+function stopInertia() { if (inertiaTimer) { clearInterval(inertiaTimer); inertiaTimer = null; } }
+function hitTest(px, py) {
+  const w = screenToWorld(px, py);
+  for (const item of [BOOK, DESK]) {
+    const b = item.hit;
+    if (w.x >= b.x0 && w.x <= b.x1 && w.y >= b.y0 && w.y <= b.y1) return item;
+  }
+  return null;
+}
+canvas.addEventListener("pointerdown", (e) => {
+  stopCamAnim(); stopInertia();
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) {
+    drag = { id: e.pointerId, lastX: e.clientX, lastY: e.clientY,
+             startX: e.clientX, startY: e.clientY, moved: false, vx: 0, vy: 0, lastT: performance.now() };
+    pinch = null;
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinch = { prevDist: Math.hypot(a.x - b.x, a.y - b.y),
+              prevMid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+    if (drag) drag.moved = true;
+  }
+  canvas.classList.add("dragging");
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!pointers.has(e.pointerId)) {
+    if (e.pointerType === "mouse") {
+      hoverTarget = hitTest(e.clientX, e.clientY);
+      canvas.classList.toggle("hot", !!hoverTarget);
+    }
+    return;
+  }
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    if (pinch.prevDist > 0) zoomAtPoint(mid, cam.zoom * dist / pinch.prevDist);
+    const s = scaleNow();
+    applyCam({ x: cam.x - (mid.x - pinch.prevMid.x) / s, y: cam.y - (mid.y - pinch.prevMid.y) / s, zoom: cam.zoom });
+    pinch = { prevDist: dist, prevMid: mid };
+    return;
+  }
+  if (drag && e.pointerId === drag.id) {
+    const dx = e.clientX - drag.lastX, dy = e.clientY - drag.lastY;
+    const now = performance.now(), dt = Math.max(1, now - drag.lastT);
+    drag.vx = 0.7 * drag.vx + 0.3 * (dx / dt);
+    drag.vy = 0.7 * drag.vy + 0.3 * (dy / dt);
+    drag.lastT = now; drag.lastX = e.clientX; drag.lastY = e.clientY;
+    if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 9) drag.moved = true;
+    if (drag.moved) {
+      const s = scaleNow();
+      applyCam({ x: cam.x - dx / s, y: cam.y - dy / s, zoom: cam.zoom });
+      hoverTarget = null; canvas.classList.remove("hot");
+    }
+  }
+});
+function endPointer(e, cancelled) {
+  const wasPinch = !!pinch;
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch = null;
+  if (pointers.size === 1 && wasPinch) {
+    /* 捏合变单指：剩余手指无缝转平移，且不触发点按 */
+    const [id, p] = [...pointers.entries()][0];
+    drag = { id, lastX: p.x, lastY: p.y, startX: p.x, startY: p.y, moved: true, vx: 0, vy: 0, lastT: performance.now() };
+    return;
+  }
+  if (pointers.size === 0) {
+    canvas.classList.remove("dragging");
+    if (!cancelled && drag && !drag.moved) {
+      const hit = hitTest(e.clientX, e.clientY);
+      if (hit) { window.location.href = hit.href; return; }
+    }
+    if (!cancelled && drag && drag.moved) {
+      let vx = drag.vx, vy = drag.vy;
+      if (Math.hypot(vx, vy) > 0.08) {
+        stopInertia();
+        inertiaTimer = setInterval(() => {
+          const s = scaleNow();
+          applyCam({ x: cam.x - vx * 16 / s, y: cam.y - vy * 16 / s, zoom: cam.zoom });
+          vx *= 0.93; vy *= 0.93;
+          if (Math.hypot(vx, vy) <= 0.02) stopInertia();
+        }, 16);
+      }
+    }
+    drag = null;
+  }
+}
+canvas.addEventListener("pointerup", (e) => endPointer(e, false));
+canvas.addEventListener("pointercancel", (e) => { pointers.clear(); pinch = null; drag = null; canvas.classList.remove("dragging"); });
+canvas.addEventListener("pointerleave", () => { hoverTarget = null; canvas.classList.remove("hot"); });
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  stopCamAnim(); stopInertia();
+  zoomAtPoint({ x: e.clientX, y: e.clientY }, cam.zoom * Math.exp(-e.deltaY * 0.0012));
+}, { passive: false });
+
+/* ---------- 控件 ---------- */
+const $ = (id) => document.getElementById(id);
+$("btnPanorama").addEventListener("click", () =>
+  animateCam({ x: WORLD.width / 2, y: WORLD.height / 2, zoom: zoomMinFor(vp) }));
+$("btnHome").addEventListener("click", () =>
+  animateCam({ x: 1600, y: WORLD.height / 2, zoom: 1 }));
+$("btnZoomIn").addEventListener("click", () =>
+  animateCam({ x: cam.x, y: cam.y, zoom: cam.zoom * 1.4 }, 350));
+$("btnZoomOut").addEventListener("click", () =>
+  animateCam({ x: cam.x, y: cam.y, zoom: cam.zoom / 1.4 }, 350));
+$("btnLandscape").addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    await document.documentElement.requestFullscreen();
+    if (screen.orientation && screen.orientation.lock) {
+      try { await screen.orientation.lock("landscape"); } catch (_) { /* 只全屏也行 */ }
+    }
+  } catch (_) { /* 全屏不可用时静默 */ }
+});
+
+/* ---------- 进场动画：0.5s 拉全景，1.0s 回正；用户先动手即取消 ---------- */
+(function intro() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    applyCam({ x: 1600, y: WORLD.height / 2, zoom: 1 });
+    return;
+  }
+  let cancelled = false;
+  const cancel = () => { cancelled = true; };
+  window.addEventListener("pointerdown", cancel, true);
+  window.addEventListener("wheel", cancel, true);
+  window.addEventListener("keydown", cancel, true);
+  setTimeout(() => { if (!cancelled) $("btnPanorama").click(); }, 500);
+  setTimeout(() => { if (!cancelled) $("btnHome").click(); }, 1000);
 })();
 </script>
 </body>
