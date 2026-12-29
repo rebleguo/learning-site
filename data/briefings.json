@@ -8,6 +8,153 @@
   },
   "issues": [
     {
+      "date": "2026-12-29",
+      "entries": [
+        {
+          "body": "全双工好比打电话、能边听边说，而不是对讲机轮流说话；它能连续看画面、听声音并实时回应，厂商称会话可稳定 3 小时，未经独立复现。完整包 154.06 GB，FP8 量化包 47.03 GB 仍须叠在完整包上，官方实时配置要 8 张 NVIDIA GPU；代码 Apache-2.0，权重却是 MiniMax H3 社区许可（排除美国、欧盟、英国、韩国，年营收超 2,000 万美元需另行授权）。这是音视频交互模型，与 Qwen4 35B-A3B、DeepSeek V4.1 Flash 1214 的代码能力不在同一把尺子上。硬件门槛很高：体积与 8 卡要求都远超消费级硬件。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "OrigoTech",
+              "url": "https://origotech.dev/articles/inclusionai-duo-1-2-full-duplex-weights/"
+            },
+            {
+              "label": "EngHyu",
+              "url": "http://enghyu.com/en/ax/4698-duo-1-2-full-duplex-video-weights/"
+            }
+          ],
+          "tags": [
+            "Duo 1.2",
+            "全双工",
+            "inclusionAI"
+          ],
+          "title": "蚂蚁 inclusionAI 发布 Duo 1.2 全双工音视频权重（12月28日）"
+        },
+        {
+          "body": "482B 总参数、约 27B 激活的稀疏 MoE 扩散视频模型——MoE 好比大集团只叫几个专家干活，扩散模型好比雕塑家从噪声里逐步雕出画面；它一次生成 540p/720p 视频加同步声音。代价极高：主干权重约 965 GB、全包超 1 TB，官方要求 8 张约 240GB 显存的 GPU，80GB/141GB 卡明确装不下；MAGI 社区许可只免费用于非商业用途，营利机构连内部评估都要书面授权。这是数据中心级“开源”，不是消费级本地部署，消费级硬件只能等蒸馏/量化后代或走云端。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "GPUJournal",
+              "url": "https://gpujournal.ai/story/sand-ai-magi-2-open-weights-dec-28"
+            },
+            {
+              "label": "NeuralBrew",
+              "url": "https://neuralbrew.ai/en/articles/2026/12/sand-ai-magi-2-open-weights-non-commercial-license/"
+            }
+          ],
+          "tags": [
+            "MAGI-2",
+            "视频模型",
+            "MoE"
+          ],
+          "title": "Sand AI 开放 MAGI-2 基础权重（12月28日）"
+        },
+        {
+          "body": "它不写长文，只做判断——好比门口的守卫，一次读完材料、批量回答“是/否、选哪个、置信度多少”，适合路由、分类、权限检查。Apache-2.0 可商用；INT4 量化（把模型压到 4-bit，好比高清图压小图）权重 6.4 GiB，厂商自报 Decision Bench 92.3%（BF16 为 93.1%），70ms 速度是在数据中心 AMD MI325X 上用 FP8 测的、不能套到消费卡，且 llama.cpp/Ollama 原生支持还没落地，要用其自有运行时。硬件门槛需留意：INT4 权重 6.4 GiB 名义上塞得进 8GB 显存，但厂商是按 12GB 卡配齐六个扩展的；8GB 显存设备需砍扩展或部分 CPU 卸载，实际速度无公开数据。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "DEV Community",
+              "url": "https://dev.to/paullovelace/mobius-1-flash-is-open-source-9b-decision-model-answers-64-questions-in-222ms-but-speed-was-timed-3heb"
+            },
+            {
+              "label": "SuperObserver",
+              "url": "https://superobserver.ai/story/vllm-semantic-router-mobius-1-flash-9b-open-decision-model/"
+            }
+          ],
+          "tags": [
+            "MOBIUS-1 Flash",
+            "INT4",
+            "Apache-2.0"
+          ],
+          "title": "vLLM Semantic Router 发布 MOBIUS-1 Flash 9B（12月28日）"
+        },
+        {
+          "body": "0.8B 视觉语言模型，把 PDF/图片里的文字、表格、公式转成 Markdown/HTML/LaTeX，Apache-2.0 可商用，BF16 权重约 1.7 GiB。厂商自报 OmniDocBench v1.6 得分 97.83、其对比中第一，未经独立复现；官方也承认会漏字、拆数字、排错序，多页表格不跨页拼接。硬件门槛较低：1.7 GiB 权重可全进 8GB 显存（示例 vLLM 的 6 GiB 缓存是给 16GB+ 卡的，显存较小的设备调小即可），是今天最适合直接试用的本地零件，可用于文档离线解析。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "GitHub ant-research/DT-OCR",
+              "url": "https://github.com/ant-research/DT-OCR"
+            },
+            {
+              "label": "SUPERCRZY",
+              "url": "https://supercrzy.com/news/ant-dt-ocr-08b-open-weights-benchmark"
+            }
+          ],
+          "tags": [
+            "DT-OCR-1.0",
+            "OCR",
+            "Apache-2.0"
+          ],
+          "title": "蚂蚁数科开源 DT-OCR-1.0 文档识别模型（12月28日）"
+        },
+        {
+          "body": "法案内容与昨日判断不变，不重复；新变化是市场反应与日程——韩国 KOSPI 跌 2.05%，SK hynix 跌 3.74%、三星跌 2.72%，中芯国际港股跌超 5%。接下来两个硬日期：12月31日三星、SK 海力士在华工厂的美国设备年度许可到期，截至28日未见 2027 年续期报道；1月10日中国 2025 年 10 月稀土管制的暂停期到期。Polymarket 市场「Will China delay rare earth export controls by January 10?」市场隐含概率 76% 会延期（2026-12-28 22:04 UTC 核查，流动性约 $24,381），只是市场定价、不是保证。对消费级显卡判断不变：5060/5060 Ti 不被新法直接覆盖，传导风险在云算力与高端卡溢价。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "Won and World",
+              "url": "https://wonandworld.com/posts/2026-12-28-kospi-falls-trump-chip-export-law-unsigned/"
+            },
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/will-china-delay-rare-earth-export-controls-by-january-10"
+            }
+          ],
+          "tags": [
+            "S.6088",
+            "稀土",
+            "Polymarket",
+            "出口管制"
+          ],
+          "title": "S.6088 昨日后续：亚洲芯片股下跌，两个新截止日浮现（12月28日）"
+        },
+        {
+          "body": "国务院提交，6 章 81 条，框架包括国家协调机制、全生命周期安全风险防治、分级分类动态监管、对“关键人工智能”的特别规定与法律责任；但条文尚未公开，关键 AI 怎么定义、罚则多少都未知。初审不是通过——通常要三审加公开征求意见，短期不直接改变现有合规义务。意义：国内 AI 从“生成式 AI 办法”等单点规则走向一部基础性法律，分级分类意味着以后做产品要先回答“系统算哪一级”。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "XShorts",
+              "url": "https://xshorts.news/news/china-s-top-legislature-begins-first-reading-of-81-article-draft-ai-law"
+            },
+            {
+              "label": "Chip Dispatch",
+              "url": "https://chipdispatch.com/articles/chinas-81-article-ai-law-reaches-first-legislative-reading"
+            }
+          ],
+          "tags": [
+            "人工智能法",
+            "初审",
+            "分级分类"
+          ],
+          "title": "中国《人工智能法（草案）》提请人大常委会初审（12月28日）"
+        },
+        {
+          "body": "昨日简报引 Polymarket 为 42%，12月28日晚已跳到 93.5%（市场「Next Grok Model (4.8+) released by December 31, 2026?」，2026-12-28 21:44 UTC 核查，交易量约 $133K、流动性约 $10K），且市场把发布日集中押在12月29日。注意：截至今晨仍无官方发布确认，分数仍是昨日说的厂商自报内部成绩；这是市场隐含概率、不是事实，流动性不深、价格容易被单笔交易推着走。",
+          "category": "watchlist",
+          "sources": [
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/next-grok-model-4pt8-released-by"
+            },
+            {
+              "label": "Kresmion",
+              "url": "https://kresmion.com/odds/next-grok-model-4pt8-released-by-december-31-2026"
+            }
+          ],
+          "tags": [
+            "Grok 4.8",
+            "Polymarket"
+          ],
+          "title": "Grok 4.8 年内发布概率被市场大幅上调（与昨日相比的实质变化）"
+        }
+      ],
+      "headline": "中国《人工智能法（草案）》进入初审，本地侧则形成鲜明对照——MAGI-2、Duo 1.2 两个视频模型“开源但跑不了”，MOBIUS-1 Flash 与 DT-OCR-1.0 才是适合消费级硬件的小零件。",
+      "soWhat": "值得关注的是 DT-OCR-1.0（1.7 GiB、Apache-2.0，消费级显卡即可全显存运行）；MOBIUS-1 Flash 宜等原生支持落地后再评估；MAGI-2 与 Duo 1.2 适合观察方向、不宜本地下载。政策面记两个日期：12月31日韩厂设备许可、1月10日稀土暂停到期；中国 AI 法先等条文公开。"
+    },
+    {
       "date": "2026-12-28",
       "entries": [
         {
@@ -412,5 +559,5 @@
       "soWhat": "模型侧中国开源在假期继续提速但仍是服务器级、且分数多为厂商自报，先别当定论；政策侧 S.6088 一旦签署，云端远程算力这条绕道将被成文法封死，本地消费卡（5060 级别）暂不受直接冲击，但高端卡与云算力的成本曲线只会更陡。接下来一周盯三件事：特朗普是否在1月1日前签署、中国反制的具体落点、BIS 60 天规则的阈值。"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
