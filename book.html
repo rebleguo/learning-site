@@ -116,7 +116,7 @@ body.ready .pages{visibility:visible}
 .body p:first-of-type::first-letter{
   font-family:var(--calli);font-size:2.9em;line-height:1;float:left;
   padding:.06em .14em 0 0;color:#7a4d12;text-shadow:0 1px 0 rgba(255,244,200,.7)}
-/* 目录页页眉收紧，给 19 条条目让出页高（章节页不受影响） */
+/* 目录页页眉收紧，给 25 条条目让出页高（章节页不受影响） */
 .sheet:has(.toc){padding-top:clamp(20px,4%,36px)}
 .sheet:has(.toc) .page-title{font-size:clamp(23px,3.8dvh,32px);margin:.12em 0 .04em}
 .sheet:has(.toc) .divider{width:min(56%,270px);margin:2px auto 8px}
@@ -124,12 +124,12 @@ body.ready .pages{visibility:visible}
   display:flex;flex-direction:column;justify-content:space-evenly}
 .toc li{margin:0;flex:0 0 auto}
 .toc button{width:100%;display:flex;align-items:baseline;gap:.6em;background:none;border:0;cursor:pointer;
-  padding:clamp(2px,.35dvh,5px) .2em;line-height:1.28;font-family:var(--serif);color:#402a14;text-align:left;border-bottom:1px dotted rgba(122,84,34,.4)}
+  padding:clamp(1px,.25dvh,4px) .2em;line-height:1.22;font-family:var(--serif);color:#402a14;text-align:left;border-bottom:1px dotted rgba(122,84,34,.4)}
 .toc button:hover,.toc button:focus-visible{background:rgba(146,102,36,.12);outline:none}
-.toc .no{font-family:var(--latin);font-size:12px;color:#8a6420;min-width:2.2em}
-.toc .t{font-size:clamp(12.5px,1.55dvh,15.5px);font-weight:600}
+.toc .no{font-family:var(--latin);font-size:12px;font-weight:700;color:#664a10;min-width:2.2em}
+.toc .t{font-size:clamp(11.5px,1.35dvh,14.5px);font-weight:600}
 .toc .dots{flex:1;border-bottom:1px dotted rgba(122,84,34,.55);transform:translateY(-3px)}
-.toc .pg{font-family:var(--latin);font-size:12px;color:#8a6420}
+.toc .pg{font-family:var(--latin);font-size:12px;font-weight:700;color:#664a10}
 .colophon{text-align:center;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
 .colophon .body{flex:0 0 auto;justify-content:flex-start}
 .colophon .big{font-family:var(--calli);font-size:clamp(30px,7vw,44px);color:#46290e;margin:.4em 0 .2em}
@@ -138,7 +138,7 @@ body.ready .pages{visibility:visible}
 .edge.left{left:0}.edge.right{right:0}
 .edge:focus-visible{outline:2px solid rgba(216,178,92,.7);outline-offset:-4px}
 .pageno{position:absolute;left:0;right:0;bottom:16px;z-index:5;text-align:center;pointer-events:none;
-  font-family:var(--latin);font-size:12px;letter-spacing:.3em;text-indent:.3em;color:#7a5518}
+  font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:.3em;text-indent:.3em;color:#5f4310}
 /* ---------- 控制条 ---------- */
 .controls{margin-top:16px;display:flex;align-items:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .6s ease .35s}
 .controls.show{opacity:1;pointer-events:auto}
@@ -302,10 +302,38 @@ GitHub 在这条链里是仓库加账本：每次改动提交进仓库，都有�
 沙盒还有个启动环境的坑：启动命令在外层环境执行，看不到内层根文件系统（rootfs）里的程序，直接写程序名会报找不到。正确做法是启动时先进入 rootfs 环境再拉起服务；手动启动成功也不等于重启后能自动恢复，要专门重启一次验证开机自启。`},
 {title:"协作空间权限档位与生效核对速记（2026-12-28）",body:`共享空间的权限通常分档：只能看、能用（比如添条目）、能改代码和结构。协作者能添一页，不等于能改删已有内容或动结构；只对主人有意义的功能（诊断、账号同步等）即使空间分享出去，也不应随之开放，分享前要逐项检查。原则是最小权限：只给完成协作所需的那一档。
 
-权限改完之后，两边显示可能不一致，还有传播延迟：标签显示已改，不等于接收方真的能用。核对要以接收方的实际操作和读回结果为准，不拿设置成功当生效。实在拿不到原文件时，经同意由宿主直接发素材包是可行的绕行办法，但使用范围仍按原先的同意来，不因为拿到了文件就扩大公开范围。私下协作和公开复刻是两套权限、两套范围，要分开算。`}
+权限改完之后，两边显示可能不一致，还有传播延迟：标签显示已改，不等于接收方真的能用。核对要以接收方的实际操作和读回结果为准，不拿设置成功当生效。实在拿不到原文件时，经同意由宿主直接发素材包是可行的绕行办法，但使用范围仍按原先的同意来，不因为拿到了文件就扩大公开范围。私下协作和公开复刻是两套权限、两套范围，要分开算。`},
+{title:"图生 3D 云端服务对比速记（2026-12-29）",body:`图生 3D 是把一张或几张参考图喂给云端模型，它推测出物体的立体形状、表面材质和贴图，吐出一个 3D 模型文件。市面两条典型路线：Tripo 这类专做 3D 的服务，和腾讯云 TokenHub 上托管的混元 Hy3D 这类大厂模型广场服务。
+
+差别常在免费档的形状上：一家免费积分按月刷新、单图生成够用，但多视图输入和更高规格模型锁在付费订阅后，导出次数也单独计数；另一家新用户免费包一次性给足、多视图输入免费开放，积分按次扣。选哪家先看自己缺的是「每月细水长流」还是「一次备齐多角度」，别只看积分数字——每家单次扣分不同，积分之间不能直接比大小。
+
+两家共同点：输出都是不带骨骼的静态模型（GLB 格式），原始面数偏高，进游戏前都要再加工。还有一条容易漏：免费档生成物的商用权常被条款限制，付费档才给完整商用权，正式发布用的模型要在生成前核对当时条款，必要时在付费期内重新生成。`},
+{title:"三视图输入与单图生成的边界速记（2026-12-29）",body:`单张正面图生 3D，模型看不见的背面和侧面全靠猜：背面容易糊成一团、发丝和衣纹团块化，左右不对称也常见。给齐正面、侧面、背面三视图，模型有据可依，一致性明显好一截；船、建筑这类俯视结构重要的，还可以加俯视图凑四视图。
+
+参考图本身要为生成服务：中性站姿、A 姿势（手臂微微张开下垂）、四肢离开身体、无道具遮挡。原因是后面绑骨骼时，手臂贴着裤子裙子，权重容易把衣服和手粘在一起，一举手就把裤子带起来；生成时手和身体不挨着，这个问题从源头就少了。
+
+取舍是：多视图质量好，但有些服务把多视图锁在付费档，免费只能单图。这时选一张信息量最大的角度（比如帆船选侧面，船体、三桅、满帆全在画面里）单图生成，也能得到可用模型，只是背面细节和细结构（索具这类）要打折，心里先有数。`},
+{title:"生成模型进游戏：面数、贴图与 GLB 速记（2026-12-29）",body:`GLB 是把网格、材质、贴图打包成一个文件的 3D 格式，相当于模型的「压缩包」，游戏引擎和网页都能直接读。网格由三角面拼成，面数越多形状越细，文件越大、手机渲染越吃力。
+
+生成模型的原始面数普遍偏高：人物模型几万到二十几万面，一艘帆船试做甚至到五十万面、28MB。手机游戏里一个模型通常控制在几万面以内，所以进游戏前必须减面或重拓扑——在尽量保住外形和贴图坐标（UV）的前提下把面数降下来。贴图同理：生成时常给 4K 高清贴图，压到 1K 文件能小一大半，手机上看不出多少差别，PBR 贴图（记录颜色、粗糙度、金属感等表面属性的那几张）尤其占体积。
+
+生成模型的典型毛病也要预判：边缘锯齿、细结构稀疏或粘连（相邻的帆、手指容易连成一片）。所以生成完先预览检查，再决定是修、是重生，还是只当参考重新建模；原始文件和参考图都保留，别的项目还能复用。`},
+{title:"绑骨、蒙皮权重与换装速记（2026-12-29）",body:`生成模型是静态雕塑，要让它动起来得装骨骼：骨骼是一串关节，蒙皮权重记录每个顶点跟哪根骨头走、跟多少。权重刷得好，弯肘时皮肤自然折叠；权重串了，就会出现举手带起裤子这类粘连。
+
+装骨有三条路：代码程序化拼骨（快，但没有真实蒙皮权重，关节变形生硬）；自动绑骨工具（给模型自动生成骨骼和权重，并按 Unity Humanoid 这类标准命名，动作可以直接套用标准动画库）；本地开源全流程工具如 AssetFurnace，把造型、上色拆开分步检查，减面重拓扑后把原图像素贴回模型，再自动绑骨——流程最完整、可控，但本地跑要 16–24GB 显存量级的显卡，门槛高，更适合先借它的流程设计，真跑时用云端或借显卡。
+
+换装要在建模前拍板：身体和衣服分开建模，换装灵活，但接缝和权重对齐麻烦；每套衣服做一个完整模型，简单可靠，代价是每套都要重新生成、绑骨。人物接进场景后，靠状态机切换待机、走路、干活等动作状态，模型、骨骼、动作、状态机是四层，缺一层都动不起来。`},
+{title:"云服务器闲置判定速记（2026-12-29）",body:`免费云服务器怕资源被占着不用，常设「闲置暂停/回收」：判定标准通常是 CPU 持续低于某个阈值一段时间，有些平台还看网络是否安静。关键是它量的是机器忙不忙，不是「有没有人关心这个网站」：偶尔一次访问、更新几个文件，CPU 只抖一下，未必能重置计时。
+
+这类设置有的默认关闭、要自己打开才生效，有的免费档可能强制回收，文档写的和实际执行的还可能不一致，网上个案不能直接套到自己机器上。稳妥做法是去控制台亲眼核对自己那台的设置和有没有停机警告，而不是靠猜。
+
+防线分两层：源文件和配置在本地留副本，被回收也能快速重建；真要保活，用真实访问并先看清条款，刷流量式的保活可能违规，得不偿失。`},
+{title:"冷启动、缓存与页面残影速记（2026-12-29）",body:`这是对「首屏预加载」的补充。页面第一次打开（冷启动）时图片和字体都要现下载，到达顺序不受控：封面图先到、目录先画出来，就可能有一帧封面残影叠在目录上；第二次打开有缓存，一切瞬间到位，问题就藏起来了。所以验收网页要专门清掉缓存测一次冷启动，只测热打开会漏掉这类毛病。
+
+修法是把关键图片和字体提前预加载，并让遮罩等它们到齐再揭幕；次要资源后加载，不挡首屏。另一个同类细节是文字可读性：标题压在装饰图案（符文环这类）上笔画会打架，把文字挪到图案旁边的空白处，比加描边更干净；目录这类长列表要留足页边，条目变多时最下面几条容易被裁掉，验收时要数到最后一条。`}
 ];
 
-const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
+const ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI","XXII","XXIII","XXIV","XXV","XXVI","XXVII","XXVIII","XXIX","XXX"];
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const paras=b=>b.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join("");
 const divider=`<img class="divider" src="assets/divider-alpha.webp" alt="" aria-hidden="true">`;
