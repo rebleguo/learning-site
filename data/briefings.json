@@ -71,7 +71,7 @@
           "title": "vLLM Semantic Router 发布 MOBIUS-1 Flash 9B（12月28日）"
         },
         {
-          "body": "0.8B 视觉语言模型，把 PDF/图片里的文字、表格、公式转成 Markdown/HTML/LaTeX，Apache-2.0 可商用，BF16 权重约 1.7 GiB。厂商自报 OmniDocBench v1.6 得分 97.83、其对比中第一，未经独立复现；官方也承认会漏字、拆数字、排错序，多页表格不跨页拼接。硬件门槛较低：1.7 GiB 权重可全进 8GB 显存（示例 vLLM 的 6 GiB 缓存是给 16GB+ 卡的，显存较小的设备调小即可），是今天最适合直接试用的本地零件，可用于文档离线解析。",
+          "body": "0.8B 视觉语言模型，把 PDF/图片里的文字、表格、公式转成 Markdown/HTML/LaTeX，Apache-2.0 可商用，BF16 权重约 1.7 GiB。厂商自报 OmniDocBench v1.6 得分 97.83、其对比中第一，未经独立复现；官方也承认会漏字、拆数字、排错序，多页表格不跨页拼接。硬件门槛较低：1.7 GiB 权重可全进 8GB 显存（示例 vLLM 的 6 GiB 缓存是给 16GB+ 卡的，显存较小的设备调小即可），是今天最适合直接试用的本地零件，可用于文档离线解析。【12月29日部署边界更正】权重约 1.7 GiB、能进 8GB 显存没变，但官方整页 PDF 流水线快速开始要求 Linux x86_64 + Python 3.10 + CUDA 12.8 并用 vLLM 起服务，Windows 照官方命令装大概率卡住——模型小、流水线偏 Linux。先验质量可走 Transformers 单图路线（不用 vLLM）；跑完整流水线建议 WSL2，KV cache 从官方 6 GiB 调到约 2 GiB 适配 8GB 卡；安装顺序先装 vLLM、再升 transformers。验收重点看漏字、拆数字。",
           "category": "local_deploy",
           "sources": [
             {
