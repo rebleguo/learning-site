@@ -132,7 +132,7 @@
           "title": "中国《人工智能法（草案）》提请人大常委会初审（12月28日）"
         },
         {
-          "body": "昨日简报引 Polymarket 为 42%，12月28日晚已跳到 93.5%（市场「Next Grok Model (4.8+) released by December 31, 2026?」，2026-12-28 21:44 UTC 核查，交易量约 $133K、流动性约 $10K），且市场把发布日集中押在12月29日。注意：截至今晨仍无官方发布确认，分数仍是昨日说的厂商自报内部成绩；这是市场隐含概率、不是事实，流动性不深、价格容易被单笔交易推着走。",
+          "body": "昨日简报引 Polymarket 为 42%，12月28日晚已跳到 93.5%（市场「Next Grok Model (4.8+) released by December 31, 2026?」，2026-12-28 21:44 UTC 核查，交易量约 $133K、流动性约 $10K），且市场把发布日集中押在12月29日。注意：截至今晨仍无官方发布确认，分数仍是昨日说的厂商自报内部成绩；这是市场隐含概率、不是事实，流动性不深、价格容易被单笔交易推着走。【12月30日定论更正】上述 93.5% 已过时。马斯克已在 X 上说明 Grok 4.8 目前只是「Just beta testing within SpaceX, Tesla and trusted partners」，只在 SpaceX、特斯拉和未具名合作伙伴内部私测，没有公开日期，也没有 API、价格和模型卡；他发帖后 Polymarket「今天发布」概率从约 90% 掉到 5% 以下。56.8 分仍是厂商自报，公众能用的还是 Grok 4.7。此条就此关闭，不再追概率。",
           "category": "watchlist",
           "sources": [
             {
@@ -142,6 +142,10 @@
             {
               "label": "Kresmion",
               "url": "https://kresmion.com/odds/next-grok-model-4pt8-released-by-december-31-2026"
+            },
+            {
+              "label": "Tested Intelligence",
+              "url": "https://testedintelligence.com/grok-4-8-private-beta-spacex-tesla/"
             }
           ],
           "tags": [
