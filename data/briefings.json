@@ -8,6 +8,157 @@
   },
   "issues": [
     {
+      "date": "2026-12-30",
+      "entries": [
+        {
+          "body": "云端多模态语言模型，1M 上下文（好比一次能读完一整套财报档案）、原生吃图片和视频，五档推理强度。定价输入 $0.30、输出 $1.20、缓存命中 $0.006 / 每百万 token，约为其 K3.1 Pro 的一成多；厂商自报 APEX-Agents 76.2 分并称压过 DeepSeek 与 Claude Opus 5.5，未经独立复现。与锚点比：它是便宜量大的云端快模型，代码硬仗仍看 DeepSeek V4.1 Flash 1214，本地天花板 Qwen4 35B-A3B 是另一条路线；Muse Spark 无公开同类分数。权重仍未开放，承诺的开源还没落地。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "aitopmix",
+              "url": "https://aitopmix.com/news/kimi-k3-2-flash-api-open-december-2026/"
+            },
+            {
+              "label": "i10x",
+              "url": "https://i10x.ai/news/kimi-k3-2-flash-api-openrouter-cache-pricing-single-host-audit"
+            }
+          ],
+          "tags": [
+            "Kimi",
+            "API",
+            "云端模型"
+          ],
+          "title": "月之暗面 Kimi K3.2 Flash 自有 API 上线（12月28日）"
+        },
+        {
+          "body": "35B 总参数、约 3B 激活的稀疏 MoE（大集团只叫几个专家干活）全双工音视频智能体——全双工好比打电话，能边看画面、边听声音、边说话还能调工具。权重与代码均为 Apache-2.0 可商用。BF16 约 71.9 GB，GPTQ/AWQ 各 24.14 GB，GGUF Q4_K_M 主模型 21.17 GB、含视觉/音频/TTS 部件约 24.6 GB；厂商称 M4 iPad 上 7.58 GiB 内存实时运行为自报、未独立复现，口径与 GGUF 文件不同。硬件门槛需留意：GGUF Q4_K_M 全套约 24.6 GB，消费级显卡通常须大部分放内存做 CPU 卸载，实时全双工流畅度无公开实测。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "GPUJournal",
+              "url": "https://gpujournal.ai/story/openbmb-minicpm-o-5-5-open-weights-dec-29"
+            },
+            {
+              "label": "AI Tamer",
+              "url": "https://aitamer.news/posts/minicpm-o-5-5-open-weights-apache-2-full-duplex-omnimodal/"
+            }
+          ],
+          "tags": [
+            "MiniCPM-o",
+            "全双工",
+            "Apache-2.0"
+          ],
+          "title": "OpenBMB 开放 MiniCPM-o 5.5 权重（12月29日）"
+        },
+        {
+          "body": "本地生图/生视频流水线工具箱更新：Ideogram 4.6 dev 参考图编辑、实验性 diffusers serve 一条命令变 HTTP 接口、Comfy 预量化与 EntroPack 加载时压缩两条量化路径。serve 默认无鉴权，只可绑定本地地址。硬件门槛较低（工具本身），价值在更容易加载量化检查点并把流水线做成可调用服务。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "Intelligenz Welt",
+              "url": "https://intelligenz-welt.de/en/articles/diffusers-0-44-0-ideogram-4-6-serve-quantization/"
+            },
+            {
+              "label": "Local Model Watch",
+              "url": "https://localmodelwatch.tsuchitsuchi.com/en/2026/12/29/diffusers-0-44-0-released/"
+            }
+          ],
+          "tags": [
+            "Diffusers",
+            "量化"
+          ],
+          "title": "Hugging Face Diffusers 0.44.0 发布（12月29日）"
+        },
+        {
+          "body": "三星西安 NAND、SK 海力士无锡 DRAM 与大连 NAND 三厂的美国设备年度许可 12月31日到期，2027 年许可截至12月29日未见公布。无续期则美国设备与备件不能合法进厂，工厂不会午夜停产，风险在维护与升级。S.6088 存量外资厂豁免不自动续发许可。5060/5060 Ti 不被直接覆盖，传导在内存价格与高端卡溢价。Polymarket「Will China delay rare earth export controls by January 10?」市场隐含概率约 86% 会延期（2026-12-30 00:24 UTC 核查约 85.5%，交易量约 $19K、流动性约 $17K），较昨日 76% 上移；市场定价、非保证。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "SupplyQuant",
+              "url": "https://supplyquant.com/news/samsung-sk-hynix-china-chip-plant-us-equipment-licenses-expire-december-31-2026/"
+            },
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/will-china-delay-rare-earth-export-controls-by-january-10"
+            }
+          ],
+          "tags": [
+            "出口管制",
+            "三星",
+            "SK海力士",
+            "稀土",
+            "Polymarket"
+          ],
+          "title": "三星、SK 海力士在华工厂年度设备许可 12月31日到期"
+        },
+        {
+          "body": "马斯克、Altman、Amodei、Pichai、扎克伯格将赴众议院能源与商业委员会作证，桑德斯另邀六家 CEO 就就业、儿童心理健康、隐私作证。只是听证安排、不是法案，但信号明确：美国联邦 AI 立法窗口正在打开。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "路透转引",
+              "url": "https://963jackfm.com/2026/12/29/us-house-panel-sets-february-hearing-with-leading-ai-executives/"
+            }
+          ],
+          "tags": [
+            "美国国会",
+            "监管",
+            "就业"
+          ],
+          "title": "美国国会排定 2月9日 AI 巨头听证（12月29日）"
+        },
+        {
+          "body": "目标到 2028 年重点领域智能体应用普及率 85%、产业规模超 8500 亿元、2 万台具身智能机器人实景应用、孵化 3000 家以上 AI 企业，“攀峰”计划攻关十万亿参数基础模型，优化算力券、模型券、语料券。地方政府从建算力转向买应用。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "第一财经",
+              "url": "https://www.yicai.com/news/103511479.html"
+            }
+          ],
+          "tags": [
+            "上海",
+            "智能体",
+            "产业政策"
+          ],
+          "title": "上海发布“模塑申城”2.0 实施方案（12月29日）"
+        },
+        {
+          "body": "12月24–25日攻击者利用员工凭证漏洞，从独立云测试环境拿走 Gemini 4 Hydrogen 与 Carbon 代码副本；Google 称无模型篡改、无客户/用户/训练数据访问、未触及未发布模型。前沿模型攻防已扩展到偷代码，凭证安全就是模型安全。",
+          "category": "watchlist",
+          "sources": [
+            {
+              "label": "Google 官方",
+              "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+            }
+          ],
+          "tags": [
+            "Google",
+            "安全",
+            "Gemini"
+          ],
+          "title": "Google 披露 Gemini 测试环境遭入侵（12月29日公布）"
+        },
+        {
+          "body": "马斯克确认 Grok 4.8 仅在 SpaceX、Tesla 与可信伙伴内部私测，无公开日期/API/价格；年内发布市场概率已被证伪方向，后续不再跟踪，待正式发布再更新。",
+          "category": "watchlist",
+          "sources": [
+            {
+              "label": "EvalMap",
+              "url": "https://evalmap.ai/releases/"
+            }
+          ],
+          "tags": [
+            "Grok",
+            "私测"
+          ],
+          "title": "Grok 4.8 条目关闭"
+        }
+      ],
+      "headline": "MiniCPM-o 5.5 把全双工音视频模型真正开放了权重（Apache-2.0），但消费级硬件只能靠内存卸载勉强运行；12月31日韩厂在华设备许可到期、1月1日美国新出口管制法生效。",
+      "soWhat": "MiniCPM-o 5.5 是第一个真正 Apache-2.0、可下载的全双工音视频模型，但消费级显卡只能以 Q4 量化加内存卸载勉强运行，宜先收藏、等社区实测；Diffusers 0.44 的量化与 serve 值得纳入本地工具箱（注意 serve 默认无鉴权）。日历上盯 12月31日韩厂许可与 1月10日稀土暂停两个日期。"
+    },
+    {
       "date": "2026-12-29",
       "entries": [
         {
@@ -563,5 +714,5 @@
       "soWhat": "模型侧中国开源在假期继续提速但仍是服务器级、且分数多为厂商自报，先别当定论；政策侧 S.6088 一旦签署，云端远程算力这条绕道将被成文法封死，本地消费卡（5060 级别）暂不受直接冲击，但高端卡与云算力的成本曲线只会更陡。接下来一周盯三件事：特朗普是否在1月1日前签署、中国反制的具体落点、BIS 60 天规则的阈值。"
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }
