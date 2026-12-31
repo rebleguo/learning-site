@@ -8,6 +8,182 @@
   },
   "issues": [
     {
+      "date": "2026-12-31",
+      "entries": [
+        {
+          "body": "285B 总参数、17B 激活的稀疏 MoE 语言模型（大集团只叫几个专家干活），主攻编程智能体与长程任务，1M 上下文，Apache-2.0 可商用；模型卡称在 8,192 张华为昇腾 910C 上用 MindSpore 训练。Terminal-Bench 4.1 50 分为 Artificial Analysis 榜单口径，高于卡内对比的 DeepSeek-V4.1-Flash-1017（32.3）与 GLM-5.3（40.9）；SWE-Bench ProMax 65.6 等是厂商自测、未经独立复现。卡内对比的是 DeepSeek 1017 版而非锚点 1214 版；与 Qwen4 35B-A3B 比是机房级选手，Muse Spark 无公开同类分数。权重约 572 GB、需约 8 张 80GB 加速卡，硬件门槛很高，属机房级部署。仓库 12月30日无发布会直接上架，正式发布原计划 2027 年初。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "SUPERCRZY",
+              "url": "https://supercrzy.com/news/china-telecoms-285b-model-was-built-around-ascend-not-ported"
+            },
+            {
+              "label": "Poixe AI Blog",
+              "url": "https://poixeai.github.io/blog/posts/en/xing4-1-flash-open-weights/"
+            }
+          ],
+          "tags": [
+            "Xing4.1-Flash",
+            "中国电信",
+            "昇腾",
+            "MoE",
+            "Apache-2.0"
+          ],
+          "title": "中国电信 Xing4.1-Flash 权重上架（12月30日）"
+        },
+        {
+          "body": "生图/改图模型主打改 100 轮不动处像素不变、最多 10 张参考图、原生透明底图，国际价输入图 $0.008/张、输出 1K $0.012、2K $0.024。语音三件套为全双工 Live（¥0.18/分钟起，后端 token 另计）、TTS（138 种语言）、ASR（153 种语言、实时分说话人）；TTS 登顶为榜单口径，Live 赢五项为厂商自报未公布分数。无权重，是云端零件而非本地部署选项。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "AITrove",
+              "url": "https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026"
+            },
+            {
+              "label": "Finlume",
+              "url": "https://finlume.me/posts/alibaba-qwen-image-3-5-launch-december-2026.html"
+            }
+          ],
+          "tags": [
+            "Qwen-Image-3.5",
+            "Qwen-Audio-4",
+            "阿里",
+            "API"
+          ],
+          "title": "阿里 Qwen-Image-3.5 与 Qwen-Audio-4 同日上线（12月30日，均只有 API）"
+        },
+        {
+          "body": "基于 Qwen3.5 的稠密语言模型，Apache-2.0，256K 上下文，卖点循环 KV 记忆。审计指出 66.0% 六项平均是 BF16 在 H100 上测的，Q4_K_M 量化版 GPQA 从 54.0% 掉到 43.3%，115 tok/s 为 M4 Max 口径，模型卡只标英文。硬件门槛较低：Marlin-4B Q4_K_M 2.55 GiB 可全进显存，可先用 16K 上下文试中文；9B 版 Q4 约 5.3 GB。需 llama.cpp 1.2.0 以上。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "AgentsCamp 审计",
+              "url": "https://agentscamp.com/news/2026-12-30-simeron-marlin-4b-open-weights-benchmark-audit"
+            },
+            {
+              "label": "Local Model Watch",
+              "url": "https://localmodelwatch.tsuchitsuchi.com/en/2026/12/30/marlin-4b-recurrent-kv-memory-looped-language-model/"
+            }
+          ],
+          "tags": [
+            "Marlin-4B",
+            "GGUF",
+            "本地部署",
+            "Apache-2.0"
+          ],
+          "title": "Simeron 开放 Marlin-4B / Marlin-9B（12月29日）"
+        },
+        {
+          "body": "9 个 Qwen3.5-9B 多模态感知专家零再训练合并为 9.7B 稠密视觉语言模型，官方 GGUF Q4_K_M 6.14 GB 加视觉部件，Apache-2.0（商用核对上游许可），效果为厂商自报。硬件门槛需留意：短上下文可尝试全显存、长上下文可能需部分 CPU 卸载；偏具身感知零件。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "Local Model Watch",
+              "url": "https://localmodelwatch.tsuchitsuchi.com/en/2026/12/30/unimerge-qwen3-5-9b-embodied-9in1/"
+            },
+            {
+              "label": "SkimGrid",
+              "url": "https://skimgrid.com/en/article/0f309a93ec6f3459e6acbdfe5f1e0724"
+            }
+          ],
+          "tags": [
+            "Uni-Merge",
+            "Qwen3.5-9B",
+            "GGUF",
+            "多模态"
+          ],
+          "title": "蚂蚁 Uni-Merge-Qwen3.5-9B-Embodied-9in1（12月30日）"
+        },
+        {
+          "body": "去年许可 12月30日压线批，今年到 12月30日晨 BIS 仍在审查、无批准公布，续期可能滑入新年；现行许可 12月31日到期，涉及三星西安 NAND、SK 海力士无锡 DRAM 与大连 NAND。无续期不等于停产，但新设备备件逐案审批，升级节奏受影响；S.6088 豁免不自动续发许可。对 5060/5060 Ti 无直接覆盖，传导在内存与高端卡溢价。Polymarket「Will China delay rare earth export controls by January 10?」市场隐含概率约 82.5%（2026-12-30 18:40 UTC，流动性约 $18,833），市场定价非保证。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "ETNews",
+              "url": "https://en.etnews.com/20261231200006"
+            },
+            {
+              "label": "BusinessNews",
+              "url": "https://businessnews.com.my/samsung-sk-hynix-china-fab-licences-lapse/"
+            },
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/will-china-delay-rare-earth-export-controls-by-january-10"
+            }
+          ],
+          "tags": [
+            "出口管制",
+            "三星",
+            "SK海力士",
+            "BIS",
+            "稀土",
+            "Polymarket"
+          ],
+          "title": "三星、SK 海力士在华工厂 2027 年设备许可到期前仍未公布"
+        },
+        {
+          "body": "商务部、海关总署公告 2026 年第 63 号首次把腿式机器人单列为两用物项：整机 7 项特性任一达标需出口许可（非禁运），一体化关节、4 类专用软件（含数据采集与模型训练系统）、10 项核心技术一并管制，软件与技术不设性能门槛。管制从芯片扩到机器人本体与训练软件。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "商务部公告",
+              "url": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_ab666c4987634b348266a49ced981fc8.html"
+            }
+          ],
+          "tags": [
+            "出口管制",
+            "腿式机器人",
+            "具身智能"
+          ],
+          "title": "中国腿式机器人出口管制正式实施（12月29日生效）"
+        },
+        {
+          "body": "厂商称一套权重零微调完成 200+ 未见环境任务，48 项计分成功率 54.2%、双机 20 小时折 3,294 个纸箱；权重与 API 均未放出，数字为厂商自报未经独立复现。",
+          "category": "watchlist",
+          "sources": [
+            {
+              "label": "Poixe AI Blog",
+              "url": "https://poixeai.github.io/blog/posts/en/xiaomi-robotics-2/"
+            },
+            {
+              "label": "Intelligenz Welt",
+              "url": "https://intelligenz-welt.de/en/articles/xiaomi-robotics-2-200-tasks-3294-boxes-20-hours/"
+            }
+          ],
+          "tags": [
+            "小米",
+            "机器人",
+            "具身智能"
+          ],
+          "title": "小米 Xiaomi-Robotics-2 机器人基础模型（12月30日）"
+        },
+        {
+          "body": "The Information 报道、路透未能独立核实：供应商融资买自家芯片再租给 OpenAI，利率 5.5%、2029 年 3 月前可分批提款，截至 11月30日未提款；财报披露金额条款但未点名对方。看点是 AI 算力扩张靠供应商融资与租赁的循环杠杆，仍属报道口径。",
+          "category": "watchlist",
+          "sources": [
+            {
+              "label": "Channel News Asia",
+              "url": "https://www.channelnewsasia.com/business/oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331"
+            },
+            {
+              "label": "CNBC TV18",
+              "url": "https://www.cnbctv18.com/technology/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-report-20062517.htm"
+            }
+          ],
+          "tags": [
+            "Oracle",
+            "Broadcom",
+            "OpenAI",
+            "芯片融资"
+          ],
+          "title": "据报 Oracle 向 Broadcom 借至多 $15.7B 买 OpenAI 定制芯片"
+        }
+      ],
+      "headline": "中国电信把 285B 编程模型 Xing4.1-Flash 以 Apache-2.0 放出权重、且称全程用昇腾芯片训练；本地侧 Marlin-4B 是可全显存运行的小模型，韩厂在华设备许可则拖到到期日仍未见续期公布。",
+      "soWhat": "值得关注的是 Marlin-4B Q4_K_M（2.55 GiB、可全显存运行，先验中文质量，不宜直接采信 BF16 分数）；Xing4.1-Flash 记的是国产训练链的信号、不是下载对象；Qwen 图像/语音是便宜云端零件。日历上今天盯韩厂许可是否压线续期，1月10日盯稀土暂停。"
+    },
+    {
       "date": "2026-12-30",
       "entries": [
         {
@@ -714,5 +890,5 @@
       "soWhat": "模型侧中国开源在假期继续提速但仍是服务器级、且分数多为厂商自报，先别当定论；政策侧 S.6088 一旦签署，云端远程算力这条绕道将被成文法封死，本地消费卡（5060 级别）暂不受直接冲击，但高端卡与云算力的成本曲线只会更陡。接下来一周盯三件事：特朗普是否在1月1日前签署、中国反制的具体落点、BIS 60 天规则的阈值。"
     }
   ],
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }
