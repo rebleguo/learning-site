@@ -8,6 +8,141 @@
   },
   "issues": [
     {
+      "date": "2027-01-01",
+      "entries": [
+        {
+          "body": "SpaceX Super Intelligence（原 xAI）12 月 31 日开放 Grok 5 beta，跳过此前预热的 4.8。分类：云端语言模型，1.8T 参数循环 Transformer——像同一组专家反复审同一份卷子多遍，靠多轮思考换深度。第三方 Artificial Analysis 独立测得 Intelligence Index 60（高/最高档），低于 Claude Opus 5.6 的 65、GPT-6.3 Astra 的 61，高于 Gemini 4 Neon 的 59；厂商自称在特斯拉/SpaceX 内部工程题上领先，那部分无独立复测。参照系：规模远在 Qwen4 35B-A3B 之上，与 DeepSeek V4.1 Flash 1214 同属云端强编码档，Muse Spark 无公开 SWE-bench 分不硬比。API 定价 $2/$6 每百万 token（入/出），beta 期半价，Ultra 订阅已可用、其余申请。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/"
+            }
+          ],
+          "tags": [
+            "Grok 5",
+            "SpaceXSI",
+            "beta"
+          ],
+          "title": "Grok 5 开 beta：独立指数 60，API 半价试用"
+        },
+        {
+          "body": "River AI 12 月 31 日开源 River-1-Base：稀疏 MoE 语言模型（大集团只叫几个专家），总参 2.66T、每 token 激活 52.8B，1M 上下文，权重 4.96TiB/254 分片，许可宽松但衍生模型须保留 River 名字。厂商自报 SWE-bench Verified Func 59.91%（500 道真实 bug 修复题的通过率）高于 DeepSeek-V4-Pro-Base 的 44.40%，但这是厂商 base 对 base 自测、无独立复现，先当宣传口径。硬件门槛极高：打包后 GPU 权重仍约 1.88TB，另需 469GB 主机内存，是 GB300 机架级模型，与消费级硬件差两个数量级；价值在给云端后训练当底座。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "River 官方",
+              "url": "https://river.ai/river-1-base"
+            }
+          ],
+          "tags": [
+            "River-1-Base",
+            "开源权重",
+            "MoE"
+          ],
+          "title": "River-1-Base：2.66T 开源权重，但不是本地模型"
+        },
+        {
+          "body": "阿里 12 月 30 日发布 Qwen-Audio-4：Live（边听边说、并行干活的全双工实时语音，像真人打电话能插话）、TTS（138 语言合成/克隆）、ASR（153 语言转写带说话人分离）。均为 API-only、无权重，Live 国内 ¥0.18/分钟起，TTS $0.20/万字，ASR 约 $0.108/小时（国际站）。厂商称 TTS 在 Artificial Analysis 英文榜双第一、Live 在 τ-Voice 2.0 第一，属厂商口径待独立验证。配音/转写可直接调 API 比价，但本地部署仍需开源替代。",
+          "category": "new_models",
+          "sources": [
+            {
+              "label": "KnowFlowHub",
+              "url": "https://www.knowflowhub.com/en/content/news/2026-12-31/qwen-audio-4-live-tts-asr-launch-2026-12-30"
+            }
+          ],
+          "tags": [
+            "Qwen-Audio-4",
+            "语音",
+            "API"
+          ],
+          "title": "Qwen-Audio-4 三件套：全双工语音 API，无开源权重"
+        },
+        {
+          "body": "12 月 31 日 llama.cpp v1.3.0（MIT）发布：新增 GLM-5.4（仅文本）、MiniCPM-o 5.5（文本/视觉）、Mistral NemoChonk 等支持；关键是 MoE 磁盘层缓存与 --moe-cache-fit 自动按显存/内存/CPU 调参，像给大集团专家排班表自动算好谁坐显存、谁坐内存、谁放硬盘；llama-server 新增持久磁盘 prompt 缓存（长对话不用每次重读）。硬件门槛较低：工具本身不占显存，自动调参正对消费级显卡跑大 MoE 时手动卸载参数的痛点；但磁盘层是最后兜底，速度会明显慢于内存卸载，别指望靠它流畅跑超大模型。Ollama 等本地前端的内置版本何时跟进未公布。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "TSN",
+              "url": "https://tsnmedia.org/llama-cpp-disk-caching/"
+            },
+            {
+              "label": "ByteOrbital",
+              "url": "https://www.byteorbital.com/local-ai/llama-cpp-1-3-0-adds-new-models-and-a-persistent-disk-prompt-cache"
+            }
+          ],
+          "tags": [
+            "llama.cpp",
+            "MoE",
+            "本地推理"
+          ],
+          "title": "llama.cpp v1.3.0：磁盘缓存 + MoE 自动调参"
+        },
+        {
+          "body": "蚂蚁 inclusionAI 给全双工语音模型 LLaDA3.0-Live 补了 GGUF 量化包（12 月 31 日）：Thinker 为 7.9B 总参/1.3B 激活的 MoE，另有音频编码器与 Talker 发声模块，Apache-2.0（量化仓许可文件待补）。推荐组合 Q4_K_M Thinker+原版编码器+Q5_0 Talker 共 9.4GB，实验小包 8.1GB。硬件门槛需留意：9.4GB 权重对小显存消费级显卡偏大，需把部分层卸载到系统内存，实时性会打折；8.1GB 实验包也接近塞满小显存显卡，但官方标注实验性、个别回复细节会变。先当可试的语音交互玩具，别当正式配音链路。",
+          "category": "local_deploy",
+          "sources": [
+            {
+              "label": "TPS Report",
+              "url": "https://tpsreport.news/news/llada3-live-gguf-inclusionai-local-voice-inference"
+            }
+          ],
+          "tags": [
+            "LLaDA3.0-Live",
+            "GGUF",
+            "全双工语音"
+          ],
+          "title": "LLaDA3.0-Live GGUF 版：全双工语音进本地"
+        },
+        {
+          "body": "Export Controls Modernization Act（S.6088）未经总统签署于 1 月 1 日前后成为联邦法（个别报道计 1 月 2 日，系 10 天期限算法差异）：Blackwell 级数据中心芯片对华禁售写进法律而非行政规则，H200 等次档仍可申请许可但须提前 15 天通知国会，民事罚款升至每起 $120 万，追诉期延至 10 年，出口芯片一年内须带位置验证；BIS 须在 60 天内出云端远程访问规则（约 3 月 2 日）。注意：管的是数据中心芯片，不直接管 RTX 5060/5060 Ti/5090 消费卡。北京称将报复、报道指先小步。Polymarket 市场「Will China delay rare earth export controls by January 10?」2027-01-01 09:42（Asia/Shanghai）查得 Yes 90%（市场隐含概率，非事实），成交量约 $21.9K，链接见来源——即市场押中国大概率正式延长稀土管制暂停。",
+          "category": "chip_controls",
+          "sources": [
+            {
+              "label": "Chip Dispatch",
+              "url": "https://chipdispatch.com/articles/u-s-law-makes-nvidias-china-ai-chip-curbs-binding"
+            },
+            {
+              "label": "Japan Times",
+              "url": "https://www.japantimes.co.jp/business/2026/12/31/tech/china-retaliation-us-chip-curbs/"
+            },
+            {
+              "label": "Polymarket",
+              "url": "https://polymarket.com/event/will-china-delay-rare-earth-export-controls-by-january-10"
+            }
+          ],
+          "tags": [
+            "S.6088",
+            "出口管制",
+            "Polymarket"
+          ],
+          "title": "出口管制现代化法生效：Blackwell 对华禁售成法，盯 1 月 10 日"
+        },
+        {
+          "body": "纽约 RAISE Act 2027 年 1 月 1 日生效：训练算力超 10^26 次运算的前沿模型开发者须发布透明度报告、72 小时内报告重大安全事故；年收入超 $5 亿的大型开发者还须登记并公开安全框架，罚款最高首违 $100 万、再违 $300 万。像给大型化工厂发安全生产许可证——管的是造模型的巨头，普通用户和中小应用无登记义务，但模型厂商的合规成本与发布节奏会受影响。",
+          "category": "society_policy",
+          "sources": [
+            {
+              "label": "Davis Polk",
+              "url": "https://www.davispolk.com/print/pdf/node/116668"
+            },
+            {
+              "label": "UNAIHUB",
+              "url": "https://www.unaihub.org/news/c86b0db5-d37a-4ea1-b65c-dfe534b37a1e"
+            }
+          ],
+          "tags": [
+            "RAISE Act",
+            "AI 安全",
+            "纽约"
+          ],
+          "title": "纽约 RAISE Act 今日生效：前沿模型须登记、报事故"
+        }
+      ],
+      "headline": "Grok 5 开 beta、2.66T 开源 River-1-Base 落地，芯片管制成法与纽约 AI 安全法同日生效",
+      "soWhat": "本期最实用的不是万亿参数的热闹，而是 llama.cpp v1.3.0 的磁盘缓存与自动调参、以及 LLaDA3.0-Live 的 GGUF 版——前者让大 MoE 在消费级显卡上少折腾，后者是少数能在消费级硬件上勉强试的全双工语音；Grok 5 与 River 先看独立复测，芯片法先盯 1 月 10 日稀土暂停是否延期。"
+    },
+    {
       "date": "2026-12-31",
       "entries": [
         {
@@ -890,5 +1025,5 @@
       "soWhat": "模型侧中国开源在假期继续提速但仍是服务器级、且分数多为厂商自报，先别当定论；政策侧 S.6088 一旦签署，云端远程算力这条绕道将被成文法封死，本地消费卡（5060 级别）暂不受直接冲击，但高端卡与云算力的成本曲线只会更陡。接下来一周盯三件事：特朗普是否在1月1日前签署、中国反制的具体落点、BIS 60 天规则的阈值。"
     }
   ],
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
